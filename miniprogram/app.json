@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/master/detail/detail",
+    "pages/chat/list/list",
+    "pages/chat/conversation/conversation",
+    "pages/journey/list/list",
+    "pages/growth/index/index",
+    "pages/mine/index/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FDF9F4",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "思想者花园",
+    "backgroundColor": "#FDF9F4",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#A89585",
+    "selectedColor": "#C4A882",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "广场"
+      },
+      {
+        "pagePath": "pages/chat/list/list",
+        "text": "对话"
+      },
+      {
+        "pagePath": "pages/journey/list/list",
+        "text": "旅程"
+      },
+      {
+        "pagePath": "pages/growth/index/index",
+        "text": "成长"
+      },
+      {
+        "pagePath": "pages/mine/index/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,59 @@
+<!-- 广场群像 - 首页 -->
+<view class="page-index">
+  <!-- 头部 -->
+  <view class="page-index__header">
+    <text class="page-index__title">思想者花园</text>
+    <text class="page-index__subtitle">与心理学及哲学大师对话</text>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="page-index__search">
+    <view class="page-index__search-icon">🔍</view>
+    <input
+      class="page-index__search-input"
+      placeholder="搜索思想者..."
+      value="{{searchKeyword}}"
+      bindinput="onSearchInput"
+    />
+  </view>
+
+  <!-- 场景标签 -->
+  <view class="page-index__scenes">
+    <text class="page-index__scenes-title">🎯 按场景选择</text>
+    <view class="page-index__scenes-grid">
+      <view
+        wx:for="{{sceneTags}}"
+        wx:for-item="tag"
+        wx:key="key"
+        class="page-index__scene-tag {{activeScene === tag.key ? 'active' : ''}}"
+        bindtap="onSceneSelect"
+        data-key="{{tag.key}}"
+      >
+        <text class="page-index__scene-icon">{{tag.icon}}</text>
+        <text class="page-index__scene-label">{{tag.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="divider"></view>
+
+  <!-- 大师列表 -->
+  <view class="page-index__section-title">── 全部思想者 ──</view>
+
+  <block wx:if="{{filteredMasters.length > 0}}">
+    <master-card
+      wx:for="{{filteredMasters}}"
+      wx:for-item="master"
+      wx:key="id"
+      master="{{master}}"
+      bind:startchat="onStartChat"
+      bind:learnmore="onLearnMore"
+    />
+  </block>
+
+  <empty-state
+    wx:else
+    title="没有找到匹配的思想者"
+    desc="试试其他场景标签，或浏览全部思想者"
+  />
+</view>

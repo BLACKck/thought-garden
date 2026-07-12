@@ -1,0 +1,52 @@
+<view class="page-chat-list">
+  <view class="page-chat-list__search">
+    <view class="page-chat-list__search-icon">🔍</view>
+    <input class="page-chat-list__search-input" placeholder="搜索对话..." bindinput="onSearch" />
+  </view>
+
+  <block wx:if="{{conversations.length > 0}}">
+    <view class="page-chat-list__group" wx:if="{{groups.today.length > 0}}">
+      <text class="page-chat-list__group-title">今日</text>
+      <view wx:for="{{groups.today}}" wx:for-item="conv" wx:key="id" class="conversation-card" bindtap="onOpen" data-id="{{conv.id}}">
+        <view class="conversation-card__masters">
+          <text wx:for="{{conv.masterNames}}" wx:for-item="_item" wx:key="*this" class="conversation-card__master-icon">{{_item.icon}}</text>
+        </view>
+        <view class="conversation-card__info">
+          <text class="conversation-card__title">{{conv.title}}</text>
+          <text class="conversation-card__last-msg">{{conv.lastMessage}}</text>
+        </view>
+        <text class="conversation-card__time">{{conv.time}}</text>
+      </view>
+    </view>
+
+    <view class="page-chat-list__group" wx:if="{{groups.yesterday.length > 0}}">
+      <text class="page-chat-list__group-title">昨天</text>
+      <view wx:for="{{groups.yesterday}}" wx:for-item="conv" wx:key="id" class="conversation-card" bindtap="onOpen" data-id="{{conv.id}}">
+        <view class="conversation-card__masters">
+          <text wx:for="{{conv.masterNames}}" wx:for-item="name" wx:key="*this" class="conversation-card__master-icon">{{icon}}</text>
+        </view>
+        <view class="conversation-card__info">
+          <text class="conversation-card__title">{{conv.title}}</text>
+          <text class="conversation-card__last-msg">{{conv.lastMessage}}</text>
+        </view>
+        <text class="conversation-card__time">{{conv.time}}</text>
+      </view>
+    </view>
+
+    <view class="page-chat-list__group" wx:if="{{groups.other.length > 0}}">
+      <text class="page-chat-list__group-title">更早</text>
+      <view wx:for="{{groups.other}}" wx:for-item="conv" wx:key="id" class="conversation-card" bindtap="onOpen" data-id="{{conv.id}}">
+        <view class="conversation-card__masters">
+          <text wx:for="{{conv.masterNames}}" wx:for-item="name" wx:key="*this" class="conversation-card__master-icon">{{icon}}</text>
+        </view>
+        <view class="conversation-card__info">
+          <text class="conversation-card__title">{{conv.title}}</text>
+          <text class="conversation-card__last-msg">{{conv.lastMessage}}</text>
+        </view>
+        <text class="conversation-card__time">{{conv.time}}</text>
+      </view>
+    </view>
+  </block>
+
+  <empty-state wx:else title="还没有对话" desc="去广场选择一位思想者开始对话吧" action-text="去广场逛逛" bind:action="goToSquare" />
+</view>

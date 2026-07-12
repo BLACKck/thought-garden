@@ -1,0 +1,97 @@
+.growth-chart__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-lg) 0;
+  background: linear-gradient(180deg, var(--color-primary-light) 0%, transparent 100%);
+  border-radius: var(--radius-md);
+  min-height: 240rpx;
+  justify-content: center;
+}
+
+.growth-chart__text {
+  font-size: 48rpx;
+  margin-bottom: var(--space-sm);
+}
+
+.growth-chart__desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.milestone-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.milestone-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+}
+
+.milestone-item__icon {
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.milestone-item__text {
+  font-size: var(--font-size-md);
+  color: var(--color-foreground);
+}
+
+.milestone-item.pending .milestone-item__text {
+  color: var(--color-text-secondary);
+}
+
+.pattern-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+}
+
+.pattern-card__icon {
+  font-size: 24rpx;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.pattern-card__text {
+  flex: 1;
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.insight-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.insight-card__quote {
+  font-size: var(--font-size-md);
+  font-style: italic;
+  color: var(--color-accent);
+  line-height: 1.6;
+}
+
+.insight-card__author {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.insight-card__actions {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-xs);
+}
+
+.card__summary {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}

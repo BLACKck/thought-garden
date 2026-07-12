@@ -1,0 +1,100 @@
+.page-conversation {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--color-bg);
+}
+
+.page-conversation__messages {
+  flex: 1;
+  padding: var(--space-md) var(--space-lg);
+  padding-bottom: var(--space-lg);
+}
+
+.typing-indicator {
+  display: flex;
+  gap: 6rpx;
+  padding: var(--space-md) 0;
+}
+
+.typing-indicator__dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  opacity: 0.4;
+  animation: typingBounce 1.4s infinite ease-in-out;
+}
+
+.typing-indicator__dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator__dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.page-conversation__input {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  padding-bottom: calc(var(--space-sm) + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  border-top: 1rpx solid var(--color-border);
+}
+
+.page-conversation__input-wrapper {
+  flex: 1;
+  background: var(--color-bg);
+  border: 2rpx solid var(--color-border);
+  border-radius: 40rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-lg);
+}
+
+.page-conversation__input-field {
+  flex: 1;
+  font-size: var(--font-size-md);
+  color: var(--color-foreground);
+  height: 100%;
+}
+
+.page-conversation__send-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--anim-fast);
+  flex-shrink: 0;
+}
+
+.page-conversation__send-btn.active {
+  background: var(--color-accent);
+}
+
+.page-conversation__send-icon {
+  font-size: 28rpx;
+  color: var(--color-text-muted);
+  font-weight: 700;
+}
+
+.page-conversation__send-btn.active .page-conversation__send-icon {
+  color: var(--color-on-primary);
+}

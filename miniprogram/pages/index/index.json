@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "master-card": "/components/master-card/index",
+    "safety-banner": "/components/safety-banner/index",
+    "empty-state": "/components/empty-state/index"
+  },
+  "navigationBarTitleText": "思想者花园"
+}

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "safety-banner": "/components/safety-banner/index"
+  },
+  "navigationBarTitleText": "大师详情"
+}

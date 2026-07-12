@@ -1,0 +1,9 @@
+{
+  "description": "思想者花园的 sitemap 配置文件",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

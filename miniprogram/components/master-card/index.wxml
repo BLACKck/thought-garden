@@ -1,0 +1,33 @@
+<view class="master-card" bindtap="onCardTap">
+  <view class="master-card__header">
+    <image class="master-card__avatar" src="{{avatarUrl}}" mode="aspectFill" />
+    <view class="master-card__info">
+      <text class="master-card__name">{{master.nameCN}}</text>
+      <text class="master-card__name-en">{{master.nameEN}}</text>
+    </view>
+    <text class="master-card__school">{{master.school}}</text>
+  </view>
+
+  <view class="master-card__body">
+    <view class="master-card__meta">
+      <text class="master-card__meta-text">{{master.era}} · {{master.country}}</text>
+    </view>
+
+    <view class="master-card__tags">
+      <text wx:for="{{master.specialties}}" wx:for-item="tag" wx:key="*this" class="master-card__tag">{{tag}}</text>
+    </view>
+
+    <view class="master-card__suitable">
+      <text class="master-card__suitable-text">适合：{{master.suitableFor.join(' · ')}}</text>
+    </view>
+
+    <view class="master-card__quote">
+      <text class="master-card__quote-text">「{{master.tagline}}」</text>
+    </view>
+  </view>
+
+  <view class="master-card__footer">
+    <view class="master-card__btn master-card__btn--primary" catchtap="onStartChat">开始对话</view>
+    <view class="master-card__btn master-card__btn--outline" catchtap="onLearnMore">了解更多</view>
+  </view>
+</view>

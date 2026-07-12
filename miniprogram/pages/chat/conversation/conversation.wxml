@@ -1,0 +1,46 @@
+<view class="page-conversation">
+  <!-- 安全提示横幅 -->
+  <safety-banner collapsed="{{safetyCollapsed}}" bind:toggle="onSafetyToggle" />
+
+  <!-- 消息列表 -->
+  <scroll-view
+    class="page-conversation__messages"
+    scroll-y
+    scroll-into-view="{{scrollToId}}"
+    scroll-with-animation
+  >
+    <view id="msg-{{msg.id}}" wx:for="{{messages}}" wx:for-item="msg" wx:key="id">
+      <chat-bubble
+        role="{{msg.role}}"
+        content="{{msg.content}}"
+        master-name="{{msg.masterName}}"
+        avatar-url="{{msg.avatarUrl}}"
+        time="{{msg.time}}"
+      />
+    </view>
+
+    <!-- 打字指示器 -->
+    <view wx:if="{{isTyping}}" class="typing-indicator">
+      <view class="typing-indicator__dot"></view>
+      <view class="typing-indicator__dot"></view>
+      <view class="typing-indicator__dot"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 输入区 -->
+  <view class="page-conversation__input">
+    <view class="page-conversation__input-wrapper">
+      <input
+        class="page-conversation__input-field"
+        value="{{inputText}}"
+        bindinput="onInput"
+        bindconfirm="onSend"
+        placeholder="回复思想者们..."
+        confirm-type="send"
+      />
+    </view>
+    <view class="page-conversation__send-btn {{inputText ? 'active' : ''}}" bindtap="onSend">
+      <text class="page-conversation__send-icon">↑</text>
+    </view>
+  </view>
+</view>

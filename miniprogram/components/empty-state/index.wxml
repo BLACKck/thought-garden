@@ -1,0 +1,8 @@
+<view class="empty-state">
+  <image class="empty-state__icon" src="{{iconUrl}}" mode="aspectFit" />
+  <text class="empty-state__title">{{title}}</text>
+  <text class="empty-state__desc">{{desc}}</text>
+  <view class="empty-state__action" bindtap="onAction" wx:if="{{actionText}}">
+    <view class="btn btn-primary btn-sm">{{actionText}}</view>
+  </view>
+</view>
