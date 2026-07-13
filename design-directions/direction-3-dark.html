@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思想者花园 - Direction 3: 暗色冥想</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+:root {
+  --bg: #0F1117;
+  --surface: #1A1D27;
+  --text: #E8E6E3;
+  --text-secondary: #8A8F9C;
+  --accent: #7C6FE0;
+  --accent-light: rgba(124,111,224,0.15);
+  --accent-dark: #6356C7;
+  --border: #2A2E3A;
+  --radius: 16px;
+  --radius-full: 999px;
+  --glow: 0 0 40px rgba(124,111,224,0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0A0C10;
+  color: var(--text);
+  line-height: 1.6;
+  padding: 20px 0;
+}
+
+.phone-frame {
+  max-width: 390px;
+  margin: 0 auto;
+  background: var(--bg);
+  border-radius: 36px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  border: 8px solid #1a1a1a;
+}
+
+.status-bar {
+  height: 44px;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.page-switcher {
+  display: flex;
+  gap: 8px;
+  padding: 16px 20px;
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid var(--border);
+}
+.page-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+}
+.page-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+/* HOME */
+.home-page {
+  height: calc(100vh - 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+  text-align: center;
+  position: relative;
+}
+
+.home-glow {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(124,111,224,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.home-logo {
+  font-size: 52px;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.home-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+  position: relative;
+}
+
+.home-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+  line-height: 1.6;
+  max-width: 260px;
+  position: relative;
+}
+
+.invite-btn {
+  padding: 16px 44px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 17px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: var(--glow);
+  transition: all 0.2s;
+  position: relative;
+}
+
+.invite-btn:hover { box-shadow: 0 0 60px rgba(124,111,224,0.35); }
+.invite-btn:active { transform: scale(0.98); }
+
+.home-footer {
+  position: absolute;
+  bottom: 32px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  opacity: 0.5;
+}
+
+/* CHAT */
+.chat-page {
+  display: none;
+  flex-direction: column;
+  height: calc(100vh - 44px);
+}
+
+.chat-header {
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-back {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  border: none;
+  color: var(--accent);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.chat-info { flex: 1; }
+.chat-name { font-size: 16px; font-weight: 600; }
+.chat-status { font-size: 11px; color: var(--accent); }
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.msg {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.msg-master {
+  align-self: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+
+.msg-user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.msg-author {
+  font-size: 11px;
+  color: var(--accent);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.chat-input-bar {
+  padding: 10px 16px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.chat-input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  background: var(--bg);
+  color: var(--text);
+  resize: none;
+  min-height: 40px;
+  max-height: 120px;
+  line-height: 1.5;
+}
+
+.chat-send {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--glow);
+}
+
+.chat-voice-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.direction-label {
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  background: #1A1D27;
+  max-width: 390px;
+  margin: 20px auto 0;
+  border-radius: 12px;
+}
+.direction-label strong {
+  display: block;
+  font-size: 16px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>&#x1F50B; 100%</span>
+  </div>
+
+  <div class="page-switcher">
+    <button class="page-btn active" onclick="showPage('home')">首页</button>
+    <button class="page-btn" onclick="showPage('chat')">对话</button>
+  </div>
+
+  <!-- HOME -->
+  <div id="page-home" class="main-page">
+    <div class="home-page">
+      <div class="home-glow"></div>
+      <div class="home-logo">&#x1F33A;</div>
+      <div class="home-title">思想者花园</div>
+      <div class="home-subtitle">在这里，有一位大师愿意听你说说心里话</div>
+      <button class="invite-btn" onclick="showPage('chat')">说说你的心事</button>
+      <div class="home-footer">AI 模拟思想者对话，不构成专业心理咨询</div>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div id="page-chat" class="main-page">
+    <div class="chat-page" style="display:flex;">
+      <div class="chat-header">
+        <button class="chat-back" onclick="showPage('home')">&#x2190;</button>
+        <div class="chat-avatar">&#x1F9E0;</div>
+        <div class="chat-info">
+          <div class="chat-name">荣格</div>
+          <div class="chat-status">在线</div>
+        </div>
+      </div>
+      <div class="chat-messages">
+        <div class="msg msg-master">
+          <div class="msg-author">荣格</div>
+          你好。我是荣格。<br><br>这里是你的安全空间，想说什么都可以。今天想聊聊什么？
+        </div>
+        <div class="msg msg-user">我最近工作压力很大，天天失眠，觉得什么都做不好...</div>
+        <div class="msg msg-master">
+          <div class="msg-author">荣格</div>
+          我能感受到你的疲惫。这种"什么都做不好"的感觉，是从什么时候开始的？
+        </div>
+      </div>
+      <div class="chat-input-bar">
+        <button class="chat-voice-btn">&#x1F3A4;</button>
+        <textarea class="chat-input" placeholder="说说你的感受..." rows="1"></textarea>
+        <button class="chat-send">&#x27A4;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="direction-label">
+  <strong>Direction 3: 暗色冥想</strong>
+  紫罗兰 #7C6FE0 · 深色模式 · 霓虹光晕 · 沉浸安静
+</div>
+
+<script>
+function showPage(name) {
+  document.querySelectorAll('.main-page').forEach(p => p.style.display = 'none');
+  document.getElementById('page-' + name).style.display = 'block';
+  document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.page-btn').forEach(b => {
+    if ((name === 'home' && b.textContent === '首页') || (name === 'chat' && b.textContent === '对话')) b.classList.add('active');
+  });
+}
+</script>
+</body>
+</html>

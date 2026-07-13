@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思想者花园 - 全部页面预览</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+:root {
+  --bg: #F7F3EE;
+  --surface: #FFFFFF;
+  --text: #2C2C2C;
+  --text-secondary: #767676;
+  --accent: #4A7C59;
+  --accent-light: #E8F0E4;
+  --accent-dark: #3A6347;
+  --border: #E8E2D8;
+  --radius: 12px;
+  --radius-full: 999px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #E8E4DF;
+  color: var(--text);
+  line-height: 1.6;
+  padding: 20px 0;
+}
+
+.page-switcher {
+  max-width: 1200px;
+  margin: 0 auto 20px;
+  padding: 16px 20px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.page-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.page-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.phone-frame {
+  max-width: 390px;
+  margin: 0 auto;
+  background: var(--bg);
+  border-radius: 40px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  border: 8px solid #1a1a1a;
+}
+
+.status-bar {
+  height: 44px;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.main-page { display: none; }
+.main-page.active { display: block; }
+
+/* ===== TAB BAR ===== */
+.tab-bar {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding: 6px 0;
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  position: relative;
+}
+
+.tab-item.active { color: var(--accent); }
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  width: 20px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.tab-item svg { width: 22px; height: 22px; }
+.tab-item span { font-size: 10px; font-weight: 500; }
+
+/* ===== HOME PAGE ===== */
+.home-content {
+  height: calc(100vh - 44px - 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.home-logo { font-size: 48px; margin-bottom: 24px; opacity: 0.8; }
+.home-title { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+.home-subtitle { font-size: 14px; color: var(--text-secondary); margin-bottom: 40px; max-width: 260px; line-height: 1.6; }
+
+.invite-btn {
+  padding: 16px 40px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 17px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(74,124,89,0.3);
+}
+
+.home-footer {
+  position: absolute;
+  bottom: 32px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+/* ===== CHAT PAGE ===== */
+.chat-page-inner {
+  height: calc(100vh - 44px - 56px);
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-back {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  border: none;
+  color: var(--accent);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: white;
+}
+
+.chat-info { flex: 1; }
+.chat-name { font-size: 16px; font-weight: 600; }
+.chat-status { font-size: 11px; color: var(--accent); }
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.msg {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.msg-master {
+  align-self: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+
+.msg-user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.msg-author {
+  font-size: 11px;
+  color: var(--accent);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.chat-input-bar {
+  padding: 10px 16px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.chat-input {
+  flex: 1;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  background: var(--bg);
+  resize: none;
+  min-height: 40px;
+  max-height: 120px;
+  line-height: 1.5;
+}
+
+.chat-send {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chat-voice-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ===== CHAT LIST PAGE ===== */
+.list-content {
+  padding: 16px 20px;
+  padding-bottom: 70px;
+}
+
+.list-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.list-group-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 16px 0 8px;
+}
+
+.list-item {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.list-item-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.list-item-info { flex: 1; min-width: 0; }
+.list-item-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.list-item-preview { font-size: 12px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list-item-time { font-size: 11px; color: var(--text-secondary); flex-shrink: 0; }
+
+/* ===== JOURNEY PAGE ===== */
+.journey-content {
+  padding: 16px 20px;
+  padding-bottom: 70px;
+}
+
+.journey-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.journey-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px;
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.journey-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.journey-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.journey-card-name { font-size: 16px; font-weight: 600; }
+.journey-card-desc { font-size: 12px; color: var(--text-secondary); }
+
+.journey-progress {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.journey-progress-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+.journey-progress-text {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.journey-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 20px 0 12px;
+}
+
+.journey-recommend-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.journey-rec-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px 12px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.journey-rec-icon { font-size: 28px; margin-bottom: 8px; }
+.journey-rec-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.journey-rec-desc { font-size: 11px; color: var(--text-secondary); }
+
+/* ===== GROWTH PAGE ===== */
+.growth-content {
+  padding: 16px 20px;
+  padding-bottom: 70px;
+}
+
+.growth-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.chart-placeholder {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 24px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.chart-placeholder-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.chart-area {
+  height: 160px;
+  background: linear-gradient(180deg, var(--accent-light) 0%, transparent 100%);
+  border-radius: 8px;
+  position: relative;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 0 12px 12px;
+}
+
+.chart-bar {
+  width: 20px;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+  opacity: 0.7;
+}
+
+.chart-labels {
+  display: flex;
+  justify-content: space-around;
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.growth-section {
+  margin-bottom: 20px;
+}
+
+.growth-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.growth-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px;
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.growth-card-icon { font-size: 18px; flex-shrink: 0; }
+.growth-card-text { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+.growth-card.done .growth-card-icon { color: var(--accent); }
+.growth-card.pending .growth-card-icon { color: var(--text-secondary); }
+
+.insight-card {
+  background: var(--accent-light);
+  border-radius: var(--radius);
+  padding: 16px;
+  border: 1px solid rgba(74,124,89,0.2);
+}
+
+.insight-quote {
+  font-size: 14px;
+  color: var(--accent-dark);
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.insight-author {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.weekly-summary {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ===== MINE PAGE ===== */
+.mine-content {
+  padding: 16px 20px;
+  padding-bottom: 70px;
+}
+
+.mine-profile {
+  text-align: center;
+  padding: 24px 0;
+  margin-bottom: 16px;
+}
+
+.mine-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin: 0 auto 12px;
+}
+
+.mine-name { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.mine-joined { font-size: 12px; color: var(--text-secondary); }
+
+.mine-stats {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid var(--border);
+  display: flex;
+  margin-bottom: 16px;
+}
+
+.mine-stat {
+  flex: 1;
+  text-align: center;
+}
+
+.mine-stat-value { font-size: 22px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.mine-stat-label { font-size: 11px; color: var(--text-secondary); }
+
+.mine-stat-divider {
+  width: 1px;
+  height: 40px;
+  background: var(--border);
+}
+
+.mine-menu {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.mine-menu-item {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.mine-menu-item:last-child { border-bottom: none; }
+
+.mine-menu-icon { font-size: 20px; margin-right: 12px; width: 28px; text-align: center; }
+.mine-menu-text { flex: 1; font-size: 14px; }
+.mine-menu-arrow { color: var(--text-secondary); font-size: 18px; }
+
+.mine-crisis {
+  background: #FFF8E7;
+  border-radius: var(--radius);
+  padding: 16px;
+  border: 1px solid #F0DFA0;
+}
+
+.mine-crisis-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #8B7355;
+  margin-bottom: 10px;
+}
+
+.mine-crisis-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(184,112,74,0.1);
+}
+
+.mine-crisis-item:last-child { border-bottom: none; }
+.mine-crisis-name { font-size: 12px; color: var(--text-secondary); }
+.mine-crisis-number { font-size: 12px; color: #8B7355; font-weight: 500; }
+
+/* Direction Label */
+.direction-label {
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  background: #E8E4DF;
+  max-width: 390px;
+  margin: 20px auto 0;
+  border-radius: 12px;
+}
+.direction-label strong {
+  display: block;
+  font-size: 16px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+</style>
+</head>
+<body>
+
+<div class="page-switcher">
+  <button class="page-btn active" onclick="showPage('home')">1. 首页</button>
+  <button class="page-btn" onclick="showPage('square')">2. 广场</button>
+  <button class="page-btn" onclick="showPage('input')">3. 倾诉困扰</button>
+  <button class="page-btn" onclick="showPage('routing')">4. 邀请确认</button>
+  <button class="page-btn" onclick="showPage('addmaster')">5. 添加大师</button>
+  <button class="page-btn" onclick="showPage('roundtable')">6. 圆桌对话</button>
+  <button class="page-btn" onclick="showPage('insight')">7. 洞察卡片</button>
+  <button class="page-btn" onclick="showPage('list')">8. 对话列表</button>
+  <button class="page-btn" onclick="showPage('journey')">9. 疗愈旅程</button>
+  <button class="page-btn" onclick="showPage('growth')">10. 成长追踪</button>
+  <button class="page-btn" onclick="showPage('mine')">11. 我的</button>
+</div>
+
+<div class="phone-frame">
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>&#x1F50B; 100%</span>
+  </div>
+
+  <!-- ===== 1. HOME (首页 - 纯欢迎页) ===== -->
+  <div id="page-home" class="main-page active">
+    <div class="home-content" style="position:relative;">
+      <div class="home-logo">&#x1F33A;</div>
+      <div class="home-title">思想者花园</div>
+      <div class="home-subtitle">在这里，有一位大师愿意听你说说心里话</div>
+      <button class="invite-btn" onclick="showPage('input')" style="margin-bottom:12px;">和大师聊聊天</button>
+      <button style="padding:12px 24px;background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:var(--radius-full);font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;" onclick="showPage('square')">浏览广场，直接选大师</button>
+      <div class="home-footer">AI 模拟思想者对话，不构成专业心理咨询</div>
+    </div>
+    <div class="tab-bar">
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        <span>广场</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>对话</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+        <span>旅程</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+        <span>成长</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>我的</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 2. SQUARE (广场 - 独立 Tab) ===== -->
+  <div id="page-square" class="main-page">
+    <div style="height:calc(100vh - 44px - 56px);display:flex;flex-direction:column;overflow-y:auto;">
+      <div style="padding:16px 20px 12px;">
+        <div style="font-size:22px;font-weight:700;margin-bottom:12px;">思想者广场</div>
+        <!-- 场景标签 -->
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;">
+          <span style="padding:6px 14px;background:var(--accent);color:white;border-radius:var(--radius-full);font-size:12px;font-weight:500;">全部</span>
+          <span style="padding:6px 14px;background:var(--surface);color:var(--text-secondary);border-radius:var(--radius-full);font-size:12px;border:1px solid var(--border);">😰 焦虑</span>
+          <span style="padding:6px 14px;background:var(--surface);color:var(--text-secondary);border-radius:var(--radius-full);font-size:12px;border:1px solid var(--border);">💔 失恋</span>
+          <span style="padding:6px 14px;background:var(--surface);color:var(--text-secondary);border-radius:var(--radius-full);font-size:12px;border:1px solid var(--border);">🤔 迷茫</span>
+          <span style="padding:6px 14px;background:var(--surface);color:var(--text-secondary);border-radius:var(--radius-full);font-size:12px;border:1px solid var(--border);">🏢 职场</span>
+          <span style="padding:6px 14px;background:var(--surface);color:var(--text-secondary);border-radius:var(--radius-full);font-size:12px;border:1px solid var(--border);">🌱 自我</span>
+        </div>
+        <!-- 大师列表 -->
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <!-- 荣格 -->
+          <div style="background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:16px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:52px;height:52px;border-radius:50%;background:#FFF3DB;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">&#x1F9EA;</div>
+              <div style="flex:1;">
+                <div style="font-size:16px;font-weight:600;margin-bottom:2px;">卡尔·荣格 <span style="font-size:11px;color:var(--text-secondary);font-weight:400;">Carl Jung</span></div>
+                <div style="font-size:11px;color:var(--accent);margin-bottom:6px;">深度心理学 · 1875-1961</div>
+                <div style="font-size:13px;color:var(--text);line-height:1.5;margin-bottom:8px;">"你的潜意识比你更懂你"</div>
+                <div style="font-size:11px;color:var(--text-secondary);line-height:1.5;">擅长：潜意识探索 · 阴影整合 · 梦境解析 · 人格类型</div>
+                <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">适合："我不知道自己到底想要什么" "我想更了解自己"</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <button style="flex:1;padding:8px;background:var(--accent);color:white;border:none;border-radius:var(--radius-full);font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;">直接对话</button>
+              <button style="padding:8px 14px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-full);font-size:13px;font-family:inherit;cursor:pointer;">了解更多</button>
+            </div>
+          </div>
+          <!-- 卡尼曼 -->
+          <div style="background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:16px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:52px;height:52px;border-radius:50%;background:#E3F0FD;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">&#x1F4CA;</div>
+              <div style="flex:1;">
+                <div style="font-size:16px;font-weight:600;margin-bottom:2px;">丹尼尔·卡尼曼 <span style="font-size:11px;color:var(--text-secondary);font-weight:400;">Daniel Kahneman</span></div>
+                <div style="font-size:11px;color:#2563EB;margin-bottom:6px;">认知心理学 · 1934-</div>
+                <div style="font-size:13px;color:var(--text);line-height:1.5;margin-bottom:8px;">"你的大脑有很多隐藏的 bug"</div>
+                <div style="font-size:11px;color:var(--text-secondary);line-height:1.5;">擅长：认知偏差 · 决策科学 · 前景理论</div>
+                <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">适合："我总是做错误的决定" "为什么我老是焦虑"</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <button style="flex:1;padding:8px;background:var(--accent);color:white;border:none;border-radius:var(--radius-full);font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;">直接对话</button>
+              <button style="padding:8px 14px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-full);font-size:13px;font-family:inherit;cursor:pointer;">了解更多</button>
+            </div>
+          </div>
+          <!-- 奥勒留 -->
+          <div style="background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:16px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:52px;height:52px;border-radius:50%;background:#FDE8E8;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">&#x1F3F5;</div>
+              <div style="flex:1;">
+                <div style="font-size:16px;font-weight:600;margin-bottom:2px;">马可·奥勒留 <span style="font-size:11px;color:var(--text-secondary);font-weight:400;">Marcus Aurelius</span></div>
+                <div style="font-size:11px;color:#DC2626;margin-bottom:6px;">斯多葛学派 · 121-180</div>
+                <div style="font-size:13px;color:var(--text);line-height:1.5;margin-bottom:8px;">"你拥有权力支配你的思想，而不是事物本身"</div>
+                <div style="font-size:11px;color:var(--text-secondary);line-height:1.5;">擅长：内在平静 · 控制圈 · 逆境应对</div>
+                <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">适合："我需要内心力量" "外界变化让我很不安"</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <button style="flex:1;padding:8px;background:var(--accent);color:white;border:none;border-radius:var(--radius-full);font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;">直接对话</button>
+              <button style="padding:8px 14px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-full);font-size:13px;font-family:inherit;cursor:pointer;">了解更多</button>
+            </div>
+          </div>
+          <!-- 庄子 -->
+          <div style="background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:16px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:52px;height:52px;border-radius:50%;background:#E8F5E9;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">&#x1F41F;</div>
+              <div style="flex:1;">
+                <div style="font-size:16px;font-weight:600;margin-bottom:2px;">庄周 <span style="font-size:11px;color:var(--text-secondary);font-weight:400;">Zhuangzi</span></div>
+                <div style="font-size:11px;color:#16A34A;margin-bottom:6px;">道家 · 约前369-前286</div>
+                <div style="font-size:13px;color:var(--text);line-height:1.5;margin-bottom:8px;">"鱼只有在水中才会忘记水的存在"</div>
+                <div style="font-size:11px;color:var(--text-secondary);line-height:1.5;">擅长：顺应自然 · 放下执念 · 超脱境界</div>
+                <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">适合："我太在意别人的看法" "想活得轻松一点"</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <button style="flex:1;padding:8px;background:var(--accent);color:white;border:none;border-radius:var(--radius-full);font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;">直接对话</button>
+              <button style="padding:8px 14px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-full);font-size:13px;font-family:inherit;cursor:pointer;">了解更多</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-bar">
+        <div class="tab-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+          <span>广场</span>
+        </div>
+        <div class="tab-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>对话</span>
+        </div>
+        <div class="tab-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+          <span>旅程</span>
+        </div>
+        <div class="tab-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+          <span>成长</span>
+        </div>
+        <div class="tab-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>我的</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3. INPUT (倾诉困扰) ===== -->
+  <div id="page-input" class="main-page">
+    <div class="chat-page-inner">
+      <div class="chat-header">
+        <button class="chat-back" onclick="showPage('home')">&#x2190;</button>
+        <div class="chat-info">
+          <div class="chat-name" style="font-size:14px;">说说你的心事</div>
+          <div style="font-size:11px;color:var(--text-secondary);">大师会认真倾听</div>
+        </div>
+        <div style="width:32px;"></div>
+      </div>
+      <div class="chat-messages" style="justify-content:center;align-items:center;">
+        <div style="text-align:center;padding:24px 20px;">
+          <div style="font-size:48px;margin-bottom:20px;opacity:0.6;">&#x1F33A;</div>
+          <div style="font-size:18px;font-weight:600;margin-bottom:8px;">这里很安全</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;max-width:260px;">
+            把你想说的话写下来，系统会邀请最合适的大师来听你说。<br>你也可以去<strong style="color:var(--accent);cursor:pointer;" onclick="showPage('square')">广场</strong>直接选择一位大师开始对话。
+          </div>
+        </div>
+      </div>
+      <div class="chat-input-bar" style="border-top:1px solid var(--border);">
+        <button class="chat-voice-btn">&#x1F3A4;</button>
+        <textarea class="chat-input" placeholder="说说你的困扰或感受..." rows="3" style="min-height:80px;"></textarea>
+        <button class="chat-send" style="background:var(--accent);">&#x27A4;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3. ROUTING (邀请确认) ===== -->
+  <div id="page-routing" class="main-page">
+    <div class="chat-page-inner">
+      <div class="chat-header">
+        <button class="chat-back" onclick="showPage('input')">&#x2190;</button>
+        <div class="chat-info">
+          <div class="chat-name" style="font-size:14px;">邀请大师</div>
+          <div style="font-size:11px;color:var(--accent);">系统已为你匹配</div>
+        </div>
+        <div style="width:32px;"></div>
+      </div>
+      <div class="chat-messages" style="padding:20px 16px;overflow-y:auto;">
+        <!-- 用户发言回顾 -->
+        <div style="text-align:center;margin-bottom:20px;">
+          <div style="font-size:11px;color:var(--text-secondary);margin-bottom:6px;">你刚才说：</div>
+          <div style="background:var(--accent-light);border-radius:12px;padding:10px 16px;display:inline-block;font-size:13px;color:var(--text);max-width:280px;text-align:left;line-height:1.5;">
+            "我最近工作压力很大，天天失眠，觉得什么都做不好..."
+          </div>
+        </div>
+        <!-- 匹配理由 -->
+        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;text-align:center;">
+          根据你的描述，系统为你邀请了以下 <b style="color:var(--accent);">4 位</b> 大师：
+        </div>
+        <div style="font-size:11px;color:var(--text-secondary);text-align:center;margin-bottom:10px;">
+          已选 <b style="color:var(--accent);">3</b> 位 · 还可添加最多 <b>3</b> 位
+        </div>
+        <!-- 大师卡片列表 -->
+        <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
+          <!-- 卡尼曼 - 默认选中 -->
+          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid #2563EB;border-radius:12px;padding:12px 14px;position:relative;">
+            <div style="position:absolute;top:-8px;left:-8px;width:20px;height:20px;background:#2563EB;border-radius:50%;display:flex;align-items:center;justify-content:center;"><span style="font-size:11px;color:white;font-weight:700;">✓</span></div>
+            <div style="width:40px;height:40px;border-radius:50%;background:#E3F0FD;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">&#x1F4CA;</div>
+            <div style="flex:1;"><div style="font-size:14px;font-weight:600;">卡尼曼</div><div style="font-size:11px;color:var(--text-secondary);">认知心理学家</div></div>
+            <div style="font-size:11px;color:#2563EB;font-weight:500;background:#E3F0FD;padding:2px 8px;border-radius:4px;">识别认知偏差</div>
+          </div>
+          <!-- 奥勒留 - 默认选中 -->
+          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid #DC2626;border-radius:12px;padding:12px 14px;position:relative;">
+            <div style="position:absolute;top:-8px;left:-8px;width:20px;height:20px;background:#DC2626;border-radius:50%;display:flex;align-items:center;justify-content:center;"><span style="font-size:11px;color:white;font-weight:700;">✓</span></div>
+            <div style="width:40px;height:40px;border-radius:50%;background:#FDE8E8;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">&#x1F3F5;</div>
+            <div style="flex:1;"><div style="font-size:14px;font-weight:600;">奥勒留</div><div style="font-size:11px;color:var(--text-secondary);">斯多葛哲学家</div></div>
+            <div style="font-size:11px;color:#DC2626;font-weight:500;background:#FDE8E8;padding:2px 8px;border-radius:4px;">区分可控与不可控</div>
+          </div>
+          <!-- 荣格 - 默认选中 -->
+          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid #D97706;border-radius:12px;padding:12px 14px;position:relative;">
+            <div style="position:absolute;top:-8px;left:-8px;width:20px;height:20px;background:#D97706;border-radius:50%;display:flex;align-items:center;justify-content:center;"><span style="font-size:11px;color:white;font-weight:700;">✓</span></div>
+            <div style="width:40px;height:40px;border-radius:50%;background:#FFF3DB;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">&#x1F9EA;</div>
+            <div style="flex:1;"><div style="font-size:14px;font-weight:600;">荣格</div><div style="font-size:11px;color:var(--text-secondary);">深度心理学家</div></div>
+            <div style="font-size:11px;color:#D97706;font-weight:500;background:#FFF3DB;padding:2px 8px;border-radius:4px;">探索深层心理模式</div>
+          </div>
+          <!-- 斯金纳 - 可取消 -->
+          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;opacity:0.6;">
+            <div style="width:40px;height:40px;border-radius:50%;background:#E8F5E9;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">&#x1F41F;</div>
+            <div style="flex:1;"><div style="font-size:14px;font-weight:600;">斯金纳</div><div style="font-size:11px;color:var(--text-secondary);">行为心理学家</div></div>
+            <div style="font-size:11px;color:var(--text-secondary);padding:2px 8px;border-radius:4px;background:var(--bg);">行为习惯改善</div>
+          </div>
+        </div>
+        <!-- 操作按钮 -->
+        <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;">
+          <button style="padding:14px;border-radius:var(--radius-full);background:var(--accent);color:white;border:none;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;">
+            开始对话（3 位大师）
+          </button>
+          <button style="padding:12px;border-radius:var(--radius);background:transparent;color:var(--accent);border:1.5px solid var(--accent);font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;" onclick="showPage('addmaster')">
+            + 添加更多大师
+          </button>
+        </div>
+        <div style="font-size:11px;color:var(--text-secondary);margin-top:12px;text-align:center;line-height:1.5;">
+          大师们会依次从各自的专业角度与你对话<br>你也可以随时邀请新的大师加入
+        </div>
+        <div style="text-align:center;margin-top:8px;">
+          <button style="background:none;border:none;color:var(--accent);font-size:12px;font-weight:500;font-family:inherit;cursor:pointer;text-decoration:underline;padding:0;" onclick="showPage('square')">去广场看看其他大师 →</button>
+        </div>
+        <div style="text-align:center;margin-top:6px;">
+          <button style="background:none;border:none;color:var(--text-secondary);font-size:11px;font-family:inherit;cursor:pointer;padding:0;" onclick="showPage('square')">← 去广场看看其他大师</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 4B. ADD MASTER (添加大师选择) ===== -->
+  <div id="page-addmaster" class="main-page">
+    <div class="chat-page-inner">
+      <div class="chat-header">
+        <button class="chat-back" onclick="showPage('routing')">&#x2190;</button>
+        <div class="chat-info">
+          <div class="chat-name" style="font-size:14px;">添加大师</div>
+          <div style="font-size:11px;color:var(--text-secondary);">当前已选 3 位，最多可选 6 位</div>
+        </div>
+        <div style="width:32px;"></div>
+      </div>
+      <div class="chat-messages" style="padding:16px;overflow-y:auto;">
+        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;text-align:center;">
+          从以下大师中选择你想加入圆桌对话的：
+        </div>
+        <!-- 已选中的大师 - 灰色禁用 -->
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px;">
+          <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px;">已邀请（不可重复添加）：</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:8px;padding:8px 12px;opacity:0.5;">
+              <span style="font-size:16px;">&#x1F4CA;</span>
+              <span style="font-size:12px;font-weight:600;">卡尼曼</span>
+              <span style="font-size:10px;color:var(--accent);">✓</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:8px;padding:8px 12px;opacity:0.5;">
+              <span style="font-size:16px;">&#x1F3F5;</span>
+              <span style="font-size:12px;font-weight:600;">奥勒留</span>
+              <span style="font-size:10px;color:var(--accent);">✓</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:8px;padding:8px 12px;opacity:0.5;">
+              <span style="font-size:16px;">&#x1F9EA;</span>
+              <span style="font-size:12px;font-weight:600;">荣格</span>
+              <span style="font-size:10px;color:var(--accent);">✓</span>
+            </div>
+          </div>
+        </div>
+        <!-- 可选的大师列表 -->
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <!-- 斯金纳 - 未选中 -->
+          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;" onclick="this.style.borderColor='#16A34A';this.querySelector('.add-check').style.display='flex';this.querySelector('.add-circle').style.display='none';">
+            <div class="add-check" style="display:none;width:24px;height:24px;background:#16A34A;border-radius:50%;flex-shrink:0;align-items:center;justify-content:center;"><span style="font-size:13px;color:white;font-weight:700;">✓</span></div>
+            <div class="add-circle" style="width:24px;height:24px;border:2px solid var(--border);border-radius:50%;flex-shrink:0;"></div>
+            <div style="width:40px;height:40px;border-radius:50%;background:#E8F5E9;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">&#x1F41F;</div>
+            <div style="flex:1;"><div style="font-size:14px;font-weight:600;">斯金纳</div><div style="font-size:11px;color:var(--text-secondary);">行为心理学家</div></div>
+            <div style="font-size:11px;color:#16A34A;font-weight:500;">行为习惯改善</div>
+          </div>
+          <!-- 弗洛姆 -->
+          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;" onclick="this.style.borderColor='#EC4899';this.querySelector('.add-check').style.display='flex';this.querySelector('.add-circle').style.display='none';">
+            <div class="add-check" style="display:none;width:24px;height:24px;background:#EC4899;border-radius:50%;flex-shrink:0;align-items:center;justify-content:center;"><span style="font-size:13px;color:white;font-weight:700;">✓</span></div>
+            <div class="add-circle" style="width:24px;height:24px;border:2px solid var(--border);border-radius:50%;flex-shrink:0;"></div>
+            <div style="width:40px;height:40px;border-radius:50%;background:#FCE7F3;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">&#x1F91D;</div>
+            <div style="flex:1;"><div style="font-size:14px;font-weight:600;">弗洛姆</div><div style="font-size:11px;color:var(--text-secondary);">人本主义心理学家</div></div>
+            <div style="font-size:11px;color:#EC4899;font-weight:500;">爱的本质与关系</div>
+          </div>
+          <!-- 阿德勒 -->
+          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;" onclick="this.style.borderColor='#F59E0B';this.querySelector('.add-check').style.display='flex';this.querySelector('.add-circle').style.display='none';">
+            <div class="add-check" style="display:none;width:24px;height:24px;background:#F59E0B;border-radius:50%;flex-shrink:0;align-items:center;justify-content:center;"><span style="font-size:13px;color:white;font-weight:700;">✓</span></div>
+            <div class="add-circle" style="width:24px;height:24px;border:2px solid var(--border);border-radius:50%;flex-shrink:0;"></div>
+            <div style="width:40px;height:40px;border-radius:50%;background:#FEF3C7;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">&#x1F4AA;</div>
+            <div style="flex:1;"><div style="font-size:14px;font-weight:600;">阿德勒</div><div style="font-size:11px;color:var(--text-secondary);">个体心理学家</div></div>
+            <div style="font-size:11px;color:#F59E0B;font-weight:500;">自卑与超越</div>
+          </div>
+          <!-- 尼采 -->
+          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;" onclick="this.style.borderColor='#7C3AED';this.querySelector('.add-check').style.display='flex';this.querySelector('.add-circle').style.display='none';">
+            <div class="add-check" style="display:none;width:24px;height:24px;background:#7C3AED;border-radius:50%;flex-shrink:0;align-items:center;justify-content:center;"><span style="font-size:13px;color:white;font-weight:700;">✓</span></div>
+            <div class="add-circle" style="width:24px;height:24px;border:2px solid var(--border);border-radius:50%;flex-shrink:0;"></div>
+            <div style="width:40px;height:40px;border-radius:50%;background:#EDE9FE;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">&#x26A1;</div>
+            <div style="flex:1;"><div style="font-size:14px;font-weight:600;">尼采</div><div style="font-size:11px;color:var(--text-secondary);">存在主义先驱</div></div>
+            <div style="font-size:11px;color:#7C3AED;font-weight:500;">自我超越与价值重估</div>
+          </div>
+          <!-- 老子 -->
+          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;" onclick="this.style.borderColor='#059669';this.querySelector('.add-check').style.display='flex';this.querySelector('.add-circle').style.display='none';">
+            <div class="add-check" style="display:none;width:24px;height:24px;background:#059669;border-radius:50%;flex-shrink:0;align-items:center;justify-content:center;"><span style="font-size:13px;color:white;font-weight:700;">✓</span></div>
+            <div class="add-circle" style="width:24px;height:24px;border:2px solid var(--border);border-radius:50%;flex-shrink:0;"></div>
+            <div style="width:40px;height:40px;border-radius:50%;background:#D1FAE5;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">&#x1F33F;</div>
+            <div style="flex:1;"><div style="font-size:14px;font-weight:600;">老子</div><div style="font-size:11px;color:var(--text-secondary);">道家创始人</div></div>
+            <div style="font-size:11px;color:#059669;font-weight:500;">无为而治 · 柔弱胜刚强</div>
+          </div>
+        </div>
+        <!-- 底部确认 -->
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+          <div style="font-size:12px;color:var(--text-secondary);text-align:center;margin-bottom:12px;">
+            已选择 <b style="color:var(--accent);" id="selected-count">0</b> 位大师加入圆桌（当前 3 + 新增）
+          </div>
+          <button style="width:100%;padding:14px;border-radius:var(--radius-full);background:var(--accent);color:white;border:none;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;" onclick="showPage('routing')">
+            确认添加
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 5. ROUND TABLE CHAT (圆桌对话 - 一人主导 + 补充) ===== -->
+  <div id="page-roundtable" class="main-page">
+    <div class="chat-page-inner">
+      <div class="chat-header">
+        <button class="chat-back" onclick="showPage('list')">&#x2190;</button>
+        <div class="chat-info" style="text-align:center;flex:1;">
+          <div class="chat-name" style="font-size:14px;">圆桌对话</div>
+          <div style="font-size:11px;color:var(--text-secondary);">卡尼曼 · 奥勒留 · 荣格</div>
+        </div>
+        <div style="width:32px;"></div>
+      </div>
+      <div class="chat-messages">
+        <!-- 用户首次发言 -->
+        <div class="msg msg-user">
+          我最近工作压力很大，天天失眠，觉得什么都做不好...
+        </div>
+
+        <!-- 主导者：卡尼曼先说核心观点 -->
+        <div class="msg msg-master">
+          <div class="msg-author" style="color:#2563EB;">&#x1F4CA; 卡尼曼（主导）</div>
+          你提到"什么都做不好"，这在心理学中叫<b>"全或无思维"</b>——把事分成"完全做好"和"完全做不好"，忽略了中间地带。<br><br>我想问：真的"什么都"做不好吗？还是几件重要的事让你觉得不够理想？
+        </div>
+
+        <!-- 补充者：奥勒留补充一句 -->
+        <div class="msg msg-master" style="max-width:85%;">
+          <div class="msg-author" style="color:#DC2626;font-size:10px;">&#x1F3F5; 奥勒留 补充</div>
+          卡尼曼说得对。我再补一个斯多葛练习：画一条线，左边写"我能控制的"，右边写"我不能控制的"。你的痛苦很可能来自试图控制右边的东西。
+        </div>
+
+        <!-- 补充者：荣格追问 -->
+        <div class="msg msg-master" style="max-width:85%;">
+          <div class="msg-author" style="color:#D97706;font-size:10px;">&#x1F9EA; 荣格 追问</div>
+          这种"做不好"的感觉，是换了新工作之后才有的，还是你过去也经常这样对自己？
+        </div>
+
+        <!-- 用户回复 -->
+        <div class="msg msg-user">
+          其实荣格说对了，我以前也有这种感��...但不是那么严重。
+        </div>
+
+        <!-- 主导者：荣格接话追问 -->
+        <div class="msg msg-master">
+          <div class="msg-author" style="color:#D97706;">&#x1F9EA; 荣格（主导）</div>
+          很好，这是一个很重要的发现。<br><br>那么我想问：<b>在新工作中，有没有哪一刻你觉得"这件事我还做得不错"？</b>哪怕是很小的事。
+        </div>
+
+        <!-- 补充：卡尼曼 -->
+        <div class="msg msg-master" style="max-width:85%;">
+          <div class="msg-author" style="color:#2563EB;font-size:10px;">&#x1F4CA; 卡尼曼 补充</div>
+          荣格抓住了重点——找"例外"是认知行为疗法的核心。即使很小，也值得记住。
+        </div>
+
+        <!-- 用户继续 -->
+        <div class="msg msg-user">
+          上周我做了一个方案，客户居然过了...虽然我觉得没什么了不起的。
+        </div>
+
+        <!-- 奥勒留主导 -->
+        <div class="msg msg-master">
+          <div class="msg-author" style="color:#DC2626;">&#x1F3F5; 奥勒留（主导）</div>
+          "没什么了不起的"——你看，卡尼曼的"全或无思维"又来了。<br><br>客户过了就是过了。这不是"没什么了不起"，这是<b>你做对了一些事情</b>。斯多葛学派说：专注于你能控制的事。你已经控制了一件——你做出了一个被认可的方案。
+        </div>
+      </div>
+      <div class="chat-input-bar">
+        <button class="chat-voice-btn">&#x1F3A4;</button>
+        <textarea class="chat-input" placeholder="回复大师们..." rows="1"></textarea>
+        <button class="chat-send">&#x27A4;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 6. INSIGHT CARD (洞察卡片) ===== -->
+  <div id="page-insight" class="main-page">
+    <div style="height:calc(100vh - 44px - 56px);display:flex;flex-direction:column;overflow-y:auto;">
+      <div style="padding:20px;">
+        <div style="font-size:16px;font-weight:600;margin-bottom:4px;">对话洞察</div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:20px;">圆桌对话 · 工作压力</div>
+
+        <!-- 洞察卡片 -->
+        <div style="background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%);border-radius:var(--radius);padding:24px;color:white;margin-bottom:16px;">
+          <div style="font-size:11px;opacity:0.8;margin-bottom:12px;">对话洞察</div>
+          <div style="font-size:16px;line-height:1.6;margin-bottom:16px;font-weight:500;">
+            "你找到了一个'例外'——客户通过了你的方案。这不是'没什么了不起'，这是你做对了一些事情。"
+          </div>
+          <div style="font-size:12px;opacity:0.8;">综合三位大师的共同发现</div>
+        </div>
+
+        <!-- 个人洞察 -->
+        <div style="background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:16px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <span style="font-size:16px;">&#x1F4CA;</span>
+            <span style="font-size:12px;color:#2563EB;font-weight:600;">卡尼曼的发现</span>
+          </div>
+          <div style="font-size:13px;line-height:1.5;color:var(--text);">
+            你的焦虑中，<b>60% 是对未来的担忧</b>，而非当下的真实威胁。你用"全或无思维"放大了自己的不足。
+          </div>
+        </div>
+
+        <div style="background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:16px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <span style="font-size:16px;">&#x1F9EA;</span>
+            <span style="font-size:12px;color:#D97706;font-weight:600;">荣格的发现</span>
+          </div>
+          <div style="font-size:13px;line-height:1.5;color:var(--text);">
+            你内心有一个<b>"严苛的内评者"</b>，它不分场合地对所有事情打分。这个声音可能来自童年时期的高标准环境。
+          </div>
+        </div>
+
+        <div style="background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:16px;margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <span style="font-size:16px;">&#x1F3F5;</span>
+            <span style="font-size:12px;color:#DC2626;font-weight:600;">奥勒留的发现</span>
+          </div>
+          <div style="font-size:13px;line-height:1.5;color:var(--text);">
+            你在试图控制<b>"不能控制"</b>的东西（别人的评价、过去的决定），却忽略了你已经做到的事（一个被认可的方案）。
+          </div>
+        </div>
+
+        <!-- 本周练习 -->
+        <div style="background:var(--accent-light);border-radius:var(--radius);padding:16px;border:1px solid rgba(74,124,89,0.2);margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:600;color:var(--accent-dark);margin-bottom:8px;">&#x270D;&#xFE0F; 本周练习</div>
+          <div style="font-size:13px;color:var(--text);line-height:1.6;">
+            每天睡前写下 <b>3 件"你做对的事"</b>，无论多小。明天对话时告诉大师们。
+          </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div style="display:flex;gap:10px;">
+          <button style="flex:1;padding:14px;background:var(--accent);color:white;border:none;border-radius:var(--radius-full);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;" onclick="showPage('roundtable')">保存洞察</button>
+          <button style="flex:1;padding:14px;background:var(--surface);color:var(--text);border:1.5px solid var(--border);border-radius:var(--radius-full);font-size:15px;font-weight:500;font-family:inherit;cursor:pointer;" onclick="showPage('roundtable')">继续对话</button>
+        </div>
+        <div style="text-align:center;margin-top:12px;">
+          <button style="background:none;border:none;color:var(--text-secondary);font-size:13px;font-family:inherit;cursor:pointer;text-decoration:underline;" onclick="showPage('list')">分享到对话档案 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3. CHAT LIST ===== -->
+  <div id="page-list" class="main-page">
+    <div class="list-content">
+      <div class="list-title">对话</div>
+
+      <div class="list-group-title">今天</div>
+      <!-- 圆桌对话 -->
+      <div class="list-item" style="flex-direction:column;align-items:stretch;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <div style="display:flex;gap:-4px;">
+            <div style="width:44px;height:44px;border-radius:50%;background:#E3F0FD;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid var(--surface);">&#x1F4CA;</div>
+            <div style="width:44px;height:44px;border-radius:50%;background:#FDE8E8;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid var(--surface);margin-left:-8px;">&#x1F3F5;</div>
+            <div style="width:44px;height:44px;border-radius:50%;background:#FFF3DB;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid var(--surface);margin-left:-8px;">&#x1F9EA;</div>
+            <div style="width:44px;height:44px;border-radius:50%;background:#E8F5E9;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid var(--surface);margin-left:-8px;">&#x1F41F;</div>
+          </div>
+          <div style="flex:1;">
+            <div class="list-item-name">圆桌对话 · 工作压力</div>
+            <div class="list-item-time" style="display:inline;">14:30</div>
+            <div style="display:inline;font-size:11px;color:var(--accent);font-weight:500;margin-left:8px;">圆桌</div>
+          </div>
+        </div>
+        <div class="list-item-preview" style="background:var(--accent-light);border-radius:8px;padding:8px 12px;font-size:12px;line-height:1.5;">
+          <span style="color:#2563EB;font-weight:600;">卡尼曼:</span> 你真的"什么都"做不好吗？还是只是几件重要的事...<br>
+          <span style="color:#D97706;font-weight:600;">荣格:</span> 在新工作中，有没有哪一刻你觉得"这件事我还做得不错"？
+        </div>
+      </div>
+
+      <div class="list-group-title">昨天</div>
+      <!-- 单人对话 -->
+      <div class="list-item">
+        <div class="list-item-avatar">&#x1F9EA;</div>
+        <div class="list-item-info">
+          <div class="list-item-name">荣格</div>
+          <div class="list-item-preview">我想了解一下，在新工作中，最让你感到困扰的是什么？</div>
+        </div>
+        <div class="list-item-time">昨天</div>
+      </div>
+
+      <div class="list-group-title">更早</div>
+      <!-- 圆桌对话历史记录 -->
+      <div class="list-item" style="flex-direction:column;align-items:stretch;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <div style="display:flex;gap:-4px;">
+            <div style="width:44px;height:44px;border-radius:50%;background:#E3F0FD;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid var(--surface);">&#x1F4CA;</div>
+            <div style="width:44px;height:44px;border-radius:50%;background:#FDE8E8;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid var(--surface);margin-left:-8px;">&#x1F3F5;</div>
+            <div style="width:44px;height:44px;border-radius:50%;background:#E8F5E9;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid var(--surface);margin-left:-8px;">&#x1F41F;</div>
+          </div>
+          <div style="flex:1;">
+            <div class="list-item-name">圆桌对话 · 焦虑模式</div>
+            <div class="list-item-time" style="display:inline;">7/8</div>
+            <div style="display:inline;font-size:11px;color:var(--accent);font-weight:500;margin-left:8px;">圆桌</div>
+          </div>
+        </div>
+        <div class="list-item-preview" style="font-size:12px;color:var(--text-secondary);">卡尼曼 · 奥勒留 · 斯金纳</div>
+      </div>
+
+      <div class="list-item">
+        <div class="list-item-avatar">&#x1F41F;</div>
+        <div class="list-item-info">
+          <div class="list-item-name">斯金纳</div>
+          <div class="list-item-preview">从行为习惯的角度，我们可以先从小事开始...</div>
+        </div>
+        <div class="list-item-time">7/6</div>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        <span>广场</span>
+      </div>
+      <div class="tab-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>对话</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+        <span>旅程</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+        <span>成长</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>我的</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 4. JOURNEY ===== -->
+  <div id="page-journey" class="main-page">
+    <div class="journey-content">
+      <div class="journey-title">疗愈旅程</div>
+
+      <div class="journey-section-title">进行中的旅程</div>
+      <div class="journey-card">
+        <div class="journey-card-header">
+          <div class="journey-card-icon">&#x1F30C;</div>
+          <div style="flex:1;">
+            <div class="journey-card-name">走出焦虑</div>
+            <div class="journey-card-desc">卡尼曼 · 奥勒留 · 荣格 · 斯金纳</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:4px;margin-bottom:12px;">
+          <span style="font-size:10px;padding:3px 8px;background:#E3F0FD;border-radius:4px;color:#2563EB;">认知</span>
+          <span style="font-size:10px;padding:3px 8px;background:#FDE8E8;border-radius:4px;color:#DC2626;">斯多葛</span>
+          <span style="font-size:10px;padding:3px 8px;background:#FFF3DB;border-radius:4px;color:#D97706;">深度心理</span>
+          <span style="font-size:10px;padding:3px 8px;background:#E8F5E9;border-radius:4px;color:#16A34A;">行为</span>
+        </div>
+        <div class="journey-progress">
+          <div class="journey-progress-bar" style="width: 57%;"></div>
+        </div>
+        <div class="journey-progress-text">4 / 7 次完成</div>
+      </div>
+
+      <div class="journey-section-title">推荐旅程</div>
+      <div class="journey-recommend-grid">
+        <div class="journey-rec-card">
+          <div class="journey-rec-icon">&#x1F4AA;</div>
+          <div class="journey-rec-name">重建自信</div>
+          <div class="journey-rec-desc">2-3 周</div>
+        </div>
+        <div class="journey-rec-card">
+          <div class="journey-rec-icon">&#x1F495;</div>
+          <div class="journey-rec-name">学会爱自己</div>
+          <div class="journey-rec-desc">3-4 周</div>
+        </div>
+        <div class="journey-rec-card">
+          <div class="journey-rec-icon">&#x1F3EB;</div>
+          <div class="journey-rec-name">职场压力管理</div>
+          <div class="journey-rec-desc">2-3 周</div>
+        </div>
+        <div class="journey-rec-card">
+          <div class="journey-rec-icon">&#x1F494;</div>
+          <div class="journey-rec-name">处理失恋</div>
+          <div class="journey-rec-desc">2-4 周</div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        <span>广场</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>对话</span>
+      </div>
+      <div class="tab-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+        <span>旅程</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+        <span>成长</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>我的</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 5. GROWTH ===== -->
+  <div id="page-growth" class="main-page">
+    <div class="growth-content">
+      <div class="growth-title">成长</div>
+
+      <div class="chart-placeholder">
+        <div class="chart-placeholder-title">情绪趋势（近 30 天）</div>
+        <div class="chart-area">
+          <div class="chart-bar" style="height: 40%;"></div>
+          <div class="chart-bar" style="height: 55%;"></div>
+          <div class="chart-bar" style="height: 35%;"></div>
+          <div class="chart-bar" style="height: 60%;"></div>
+          <div class="chart-bar" style="height: 50%;"></div>
+          <div class="chart-bar" style="height: 70%;"></div>
+          <div class="chart-bar" style="height: 65%;"></div>
+          <div class="chart-bar" style="height: 75%;"></div>
+          <div class="chart-bar" style="height: 80%;"></div>
+          <div class="chart-bar" style="height: 85%;"></div>
+        </div>
+        <div class="chart-labels">
+          <span>7/1</span><span>7/5</span><span>7/10</span><span>今天</span>
+        </div>
+      </div>
+
+      <div class="growth-section">
+        <div class="growth-section-title">里程碑</div>
+        <div class="growth-card done">
+          <span class="growth-card-icon">&#x2705;</span>
+          <span class="growth-card-text">完成"走出焦虑"旅程</span>
+        </div>
+        <div class="growth-card done">
+          <span class="growth-card-icon">&#x2705;</span>
+          <span class="growth-card-text">连续签到 14 天</span>
+        </div>
+        <div class="growth-card pending">
+          <span class="growth-card-icon">&#x25CB;</span>
+          <span class="growth-card-text">第一次面对恐惧</span>
+        </div>
+      </div>
+
+      <div class="growth-section">
+        <div class="growth-section-title">我发现的模式</div>
+        <div class="growth-card">
+          <span class="growth-card-icon">&#x1F50D;</span>
+          <span class="growth-card-text">周日晚上你的情绪普遍较低</span>
+        </div>
+        <div class="growth-card">
+          <span class="growth-card-icon">&#x1F50D;</span>
+          <span class="growth-card-text">提到"领导"时焦虑评分上升</span>
+        </div>
+      </div>
+
+      <div class="growth-section">
+        <div class="growth-section-title">大师洞察</div>
+        <div class="insight-card">
+          <div class="insight-quote">"你的焦虑中 60% 是对未来的担忧，而非当下的真实威胁"</div>
+          <div class="insight-author">— 卡尼曼</div>
+        </div>
+      </div>
+
+      <div class="weekly-summary">
+        7 次对话 · 4 位大师 · 情绪下降 28%
+      </div>
+    </div>
+    <div class="tab-bar">
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        <span>广场</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>对话</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+        <span>旅程</span>
+      </div>
+      <div class="tab-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+        <span>成长</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>我的</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 6. MINE ===== -->
+  <div id="page-mine" class="main-page">
+    <div class="mine-content">
+      <div class="mine-profile">
+        <div class="mine-avatar">&#x1F464;</div>
+        <div class="mine-name">小明</div>
+        <div class="mine-joined">加入 14 天</div>
+      </div>
+
+      <div class="mine-stats">
+        <div class="mine-stat">
+          <div class="mine-stat-value">23</div>
+          <div class="mine-stat-label">对话数</div>
+        </div>
+        <div class="mine-stat-divider"></div>
+        <div class="mine-stat">
+          <div class="mine-stat-value">7</div>
+          <div class="mine-stat-label">旅程数</div>
+        </div>
+        <div class="mine-stat-divider"></div>
+        <div class="mine-stat">
+          <div class="mine-stat-value">4</div>
+          <div class="mine-stat-label">大师数</div>
+        </div>
+      </div>
+
+      <div class="mine-menu">
+        <div class="mine-menu-item">
+          <span class="mine-menu-icon">&#x1F4AC;</span>
+          <span class="mine-menu-text">对话档案</span>
+          <span class="mine-menu-arrow">&rsaquo;</span>
+        </div>
+        <div class="mine-menu-item">
+          <span class="mine-menu-icon">&#x2B50;</span>
+          <span class="mine-menu-text">收藏的大师</span>
+          <span class="mine-menu-arrow">&rsaquo;</span>
+        </div>
+        <div class="mine-menu-item">
+          <span class="mine-menu-icon">&#x2699;&#xFE0F;</span>
+          <span class="mine-menu-text">设置</span>
+          <span class="mine-menu-arrow">&rsaquo;</span>
+        </div>
+        <div class="mine-menu-item">
+          <span class="mine-menu-icon">&#x1F4D6;</span>
+          <span class="mine-menu-text">隐私政策</span>
+          <span class="mine-menu-arrow">&rsaquo;</span>
+        </div>
+        <div class="mine-menu-item">
+          <span class="mine-menu-icon">&#x1F4DE;</span>
+          <span class="mine-menu-text">帮助中心</span>
+          <span class="mine-menu-arrow">&rsaquo;</span>
+        </div>
+      </div>
+
+      <div class="mine-crisis">
+        <div class="mine-crisis-title">&#x1F6A8; 心理危机求助资源</div>
+        <div class="mine-crisis-item">
+          <span class="mine-crisis-name">全国心理援助热线</span>
+          <span class="mine-crisis-number">400-161-9995</span>
+        </div>
+        <div class="mine-crisis-item">
+          <span class="mine-crisis-name">北京心理危机研究与干预中心</span>
+          <span class="mine-crisis-number">010-82951332</span>
+        </div>
+        <div class="mine-crisis-item">
+          <span class="mine-crisis-name">生命热线</span>
+          <span class="mine-crisis-number">400-821-1212</span>
+        </div>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        <span>广场</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>对话</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+        <span>旅程</span>
+      </div>
+      <div class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+        <span>成长</span>
+      </div>
+      <div class="tab-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>我的</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="direction-label">
+  <strong>禅意留白风格 · 全部页面</strong>
+  苔绿 #4A7C59 · 留白 · 柔和圆角 · 安静克制
+</div>
+
+<script>
+function showPage(name) {
+  document.querySelectorAll('.main-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+  const map = { home: 0, square: 1, input: 2, routing: 3, addmaster: 4, roundtable: 5, insight: 6, list: 7, journey: 8, growth: 9, mine: 10 };
+  document.querySelectorAll('.page-btn')[map[name]].classList.add('active');
+}
+</script>
+</body>
+</html>
