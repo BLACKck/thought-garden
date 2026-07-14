@@ -1,48 +1,30 @@
-<view class="page-input page-safe-top">
-  <!-- 标题区 -->
-  <view class="input-header">
-    <text class="input-title">说说你的困扰</text>
-    <text class="input-subtitle">写下你的想法，邀请大师们为你解答</text>
-  </view>
-
-  <!-- 输入框 -->
-  <view class="input-area">
-    <textarea
-      class="input-textarea"
-      placeholder="比如：我最近在工作选择上很迷茫，一方面想追求稳定的工作，另一方面又想冒险创业..."
-      maxlength="1000"
-      auto-height
-      bindinput="onInput"
-    />
-    <text class="input-count">{{contentLength}}/1000</text>
-  </view>
-
-  <!-- 邀请大师 -->
-  <view class="invite-section">
-    <view class="invite-header">
-      <text class="invite-title">邀请大师</text>
-      <text class="invite-hint">已选 {{selectedCount}} 位</text>
+<!--pages/input/input.wxml-->
+<view class="page-input">
+  <view class="input-inner">
+    <!-- 头部 -->
+    <view class="input-header">
+      <view class="input-header-left">
+        <view class="back-btn" bindtap="onBack">←</view>
+      </view>
+      <view class="input-header-center">
+        <text class="input-title">说说你的心事</text>
+        <text class="input-subtitle">大师会认真倾听</text>
+      </view>
+      <view class="input-header-right"></view>
     </view>
 
-    <view class="master-list">
-      <tg-master-card
-        wx:for="{{masterList}}"
-        wx:key="id"
-        master-id="{{item.id}}"
-        selected="{{item.selected}}"
-        bind:toggle="onMasterToggle"
-      />
+    <!-- 中间安全区 -->
+    <view class="input-center">
+      <view class="center-icon">🌿</view>
+      <text class="center-title">这里很安全</text>
+      <text class="center-desc">把你想说的话写下来，系统会邀请最合适的大师来听你说。你也可以去<span style="color:#4A7C59;">广场</span>直接选择一位大师开始对话。</text>
     </view>
-  </view>
 
-  <!-- 底部操作 -->
-  <view class="input-actions page-safe-bottom">
-    <tg-button
-      text="发起圆桌对话"
-      type="primary"
-      size="large"
-      disabled="{{selectedCount === 0 || contentLength < 10}}"
-      bind:click="onSubmit"
-    />
+    <!-- 底部输入栏 -->
+    <view class="input-bar">
+      <view class="voice-btn">🎤</view>
+      <textarea class="input-textarea" placeholder="说说你的困扰或感受..." maxlength="-1" auto-height />
+      <view class="send-btn" style="background:#4A7C59;">➤</view>
+    </view>
   </view>
 </view>

@@ -7,7 +7,7 @@
 // 设计 Tokens（对照 wechat-ui-spec.md）
 // ============================================================
 
-export const THEME = {
+var THEME = {
   // 颜色
   colors: {
     bg: '#F7F3EE',
@@ -88,7 +88,7 @@ export const THEME = {
 // 大师数据
 // ============================================================
 
-export const MASTERS = [
+var MASTERS = [
   {
     id: 'kahneman',
     name: '卡尼曼',
@@ -128,7 +128,7 @@ export const MASTERS = [
     name: '荣格',
     fullName: '卡尔·古斯塔夫·荣格',
     title: '分析心理学创始人',
-    emoji: '🧍',
+    emoji: '🧘',
     color: '#D97706',
     colorLight: '#FEF3C7',
     avatarBg: 'avatar-bg-rong',
@@ -197,44 +197,44 @@ export const MASTERS = [
 // 页面路由
 // ============================================================
 
-export const ROUTES = {
-  home: '/pages/home/index',
-  square: '/pages/square/index',
-  input: '/pages/input/index',
-  chat: '/pages/chat/index',
-  journey: '/pages/journey/index',
-  growth: '/pages/growth/index',
-  mine: '/pages/mine/index',
+var ROUTES = {
+  home: '/pages/home/home',
+  square: '/pages/square/square',
+  input: '/pages/input/input',
+  chat: '/pages/chat/chat',
+  journey: '/pages/journey/journey',
+  growth: '/pages/growth/growth',
+  mine: '/pages/mine/mine',
 }
 
 // ============================================================
 // TabBar 配置
 // ============================================================
 
-export const TAB_BAR = {
+var TAB_BAR = {
   color: '#999999',
   selectedColor: '#4A7C59',
   backgroundColor: '#FFFFFF',
   borderStyle: 'white',
   list: [
     {
-      pagePath: 'pages/home/index',
+      pagePath: 'pages/home/home',
       text: '首页',
     },
     {
-      pagePath: 'pages/square/index',
+      pagePath: 'pages/square/square',
       text: '广场',
     },
     {
-      pagePath: 'pages/input/index',
+      pagePath: 'pages/input/input',
       text: '倾诉',
     },
     {
-      pagePath: 'pages/chat/index',
+      pagePath: 'pages/chat/chat',
       text: '对话',
     },
     {
-      pagePath: 'pages/mine/index',
+      pagePath: 'pages/mine/mine',
       text: '我的',
     },
   ],
@@ -242,3 +242,10 @@ export const TAB_BAR = {
 
 // 注意：journey 和 growth 作为内嵌页面，不在 TabBar 中直接展示
 // 可通过对话入口或成长追踪入口访问
+
+module.exports = {
+  THEME,
+  MASTERS,
+  ROUTES,
+  TAB_BAR,
+}

@@ -1,4 +1,7 @@
 {
   "navigationBarTitleText": "倾诉困扰",
-  "usingComponents": {}
+  "usingComponents": {
+    "tg-button": "/components/tg-button/tg-button",
+    "tg-master-card": "/components/tg-master-card/tg-master-card"
+  }
 }

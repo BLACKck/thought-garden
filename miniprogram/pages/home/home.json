@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "思想者花园",
-  "usingComponents": {}
+  "usingComponents": {
+    "tg-button": "/components/tg-button/tg-button"
+  }
 }

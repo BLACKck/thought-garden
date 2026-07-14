@@ -1,142 +1,126 @@
-/* ========== 概览 ========== */
-.growth-overview {
-  display: flex;
-  gap: 24rpx;
-  margin-bottom: 32rpx;
+/* pages/growth/growth.wxss */
+.page-growth {
+  min-height: 100vh;
+  background: #F7F3EE;
 }
 
-.overview-card {
-  flex: 1;
+.growth-content {
+  padding: 0 32rpx;
+}
+
+.growth-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #2C2C2C;
+  display: block;
+  padding: 32rpx 0;
+}
+
+.growth-section-title {
+  font-size: 28rpx;
+  color: #999999;
+  display: block;
+  padding: 24rpx 0 16rpx;
+}
+
+/* 情绪趋势图 */
+.chart-area {
   background: #FFFFFF;
   border-radius: 24rpx;
-  padding: 32rpx 24rpx;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
   border: 1rpx solid #E8E2D8;
+  padding: 32rpx;
+  margin-bottom: 40rpx;
 }
 
-.overview-value {
-  font-size: 48rpx;
-  font-weight: 700;
-  color: #4A7C59;
-  line-height: 1;
-  margin-bottom: 8rpx;
-}
-
-.overview-label {
-  font-size: 22rpx;
-  color: #999999;
-}
-
-/* ========== 通用区块 ========== */
-.growth-section {
+.chart-title {
+  font-size: 26rpx;
+  color: #767676;
+  display: block;
   margin-bottom: 32rpx;
 }
 
-.growth-section:last-child {
-  margin-bottom: 48rpx;
-}
-
-/* ========== 趋势柱状图 ========== */
-.trend-chart {
+.chart-bars {
   display: flex;
   align-items: flex-end;
-  justify-content: space-around;
-  height: 280rpx;
-  padding-top: 24rpx;
+  justify-content: space-between;
+  height: 200rpx;
+  margin-bottom: 16rpx;
 }
 
-.trend-bar {
+.chart-bar {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
   margin: 0 4rpx;
-  position: relative;
-}
-
-.trend-bar::before {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 32rpx;
-  height: calc(100% - 40rpx);
   background: #E8F0E4;
-  border-radius: 16rpx 16rpx 0 0;
-  transition: height 300ms ease-out;
+  border-radius: 8rpx 8rpx 0 0;
+  min-height: 20rpx;
 }
 
-.trend-bar:active::before {
-  background: #4A7C59;
-  opacity: 0.3;
+.chart-labels {
+  display: flex;
+  justify-content: space-between;
 }
 
-.trend-bar-label {
+.chart-labels text {
   font-size: 20rpx;
   color: #999999;
-  margin-top: 12rpx;
 }
 
-.trend-bar-value {
-  position: absolute;
-  top: -28rpx;
-  font-size: 20rpx;
-  font-weight: 600;
-  color: #4A7C59;
-}
-
-/* ========== 大师统计 ========== */
-.master-stats {
+/* 里程碑卡片 */
+.milestone-list {
   display: flex;
   flex-direction: column;
-  gap: 24rpx;
-}
-
-.master-stat-item {
-  display: flex;
-  align-items: center;
-  gap: 20rpx;
-}
-
-.ms-avatar {
-  width: 64rpx;
-  height: 64rpx;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.ms-emoji {
-  font-size: 28rpx;
-}
-
-.ms-name {
-  font-size: 28rpx;
-  font-weight: 600;
-  color: #2C2C2C;
-  flex: 1;
-}
-
-.ms-count {
-  font-size: 24rpx;
-  color: #767676;
-  flex-shrink: 0;
-}
-
-/* ========== 成长标签 ========== */
-.badges-grid {
-  display: flex;
-  flex-wrap: wrap;
   gap: 16rpx;
 }
 
-.badge-item {
-  margin-bottom: 8rpx;
+.milestone-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  border: 1rpx solid #E8E2D8;
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.milestone-done {
+  background: #E8F0E4;
+  border-color: #4A7C59;
+}
+
+.mc-icon {
+  font-size: 48rpx;
+  flex-shrink: 0;
+}
+
+.mc-info {
+  flex: 1;
+}
+
+.mc-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2C2C2C;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.mc-desc {
+  font-size: 24rpx;
+  color: #767676;
+  display: block;
+}
+
+.mc-progress {
+  width: 120rpx;
+  height: 8rpx;
+  background: #E8E2D8;
+  border-radius: 4rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.mc-progress-bar {
+  height: 100%;
+  background: #4A7C59;
+  border-radius: 4rpx;
 }

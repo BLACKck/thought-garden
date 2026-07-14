@@ -4,9 +4,9 @@ Page({
     totalInsights: 24,
     streakDays: 7,
     quickActions: [
-      { id: 'ja', emoji: '🛤️', label: '疗愈旅程', url: '/pages/journey/index' },
-      { id: 'ga', emoji: '📈', label: '成长追踪', url: '/pages/growth/index' },
-      { id: 'sq', emoji: '🏛️', label: '广场', url: '/pages/square/index' },
+      { id: 'ja', emoji: '🛤️', label: '疗愈旅程', url: '/pages/journey/journey' },
+      { id: 'ga', emoji: '📈', label: '成长追踪', url: '/pages/growth/growth' },
+      { id: 'sq', emoji: '🏛️', label: '广场', url: '/pages/square/square' },
     ],
     settings: [
       { id: 'notif', emoji: '🔔', label: '消息通知' },

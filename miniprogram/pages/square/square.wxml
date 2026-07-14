@@ -1,59 +1,42 @@
-<view class="page-square page-safe-top">
-  <!-- 搜索栏 -->
-  <view class="square-search">
-    <view class="search-box">
-      <text class="search-icon">🔍</text>
-      <text class="search-placeholder">搜索圆桌讨论...</text>
-    </view>
-  </view>
+<!--pages/square/square.wxml-->
+<view class="page-square">
+  <view class="square-content">
+    <!-- 标题 -->
+    <text class="square-title">思想者广场</text>
 
-  <!-- 热门圆桌 -->
-  <view class="square-section">
-    <view class="section-header">
-      <text class="section-title">热门圆桌</text>
-      <text class="section-more">查看全部 ›</text>
+    <!-- 场景标签 -->
+    <view class="square-tags">
+      <view class="tag tag-active">全部</view>
+      <view class="tag">😰 焦虑</view>
+      <view class="tag">💔 失恋</view>
+      <view class="tag">🤔 迷茫</view>
+      <view class="tag">🏢 职场</view>
+      <view class="tag">🌱 自我</view>
     </view>
 
-    <view class="round-table-list">
+    <!-- 大师列表 -->
+    <view class="square-masters">
       <view
-        class="round-table-card"
-        wx:for="{{tableList}}"
+        class="master-card"
+        wx:for="{{masterList}}"
         wx:key="id"
-        bindtap="onTableTap"
-        data-id="{{item.id}}"
       >
-        <view class="rtc-header">
-          <view class="rtc-masters">
-            <view wx:for="{{item.masters}}" wx:key="id" wx:for-item="m" class="rtc-master-avatar" style="background: {{m.colorLight}}; margin-left: {{m === item.masters[0] ? 0 : '-12rpx'}}">
-              <text class="rtc-master-emoji">{{m.emoji}}</text>
-            </view>
+        <view class="mc-avatar" style="background: {{item.colorLight}}">
+          <text class="mc-emoji">{{item.emoji}}</text>
+        </view>
+        <view class="mc-info">
+          <view class="mc-name-row">
+            <text class="mc-name">{{item.fullName}} <text class="mc-en">{{item.name}}</text></text>
           </view>
-          <tg-badge text="{{item.category}}" variant="accent"/>
+          <text class="mc-school">{{item.title}}</text>
+          <text class="mc-quote">"{{item.insights[0]}}"</text>
+          <text class="mc-skill">擅长：{{item.insights.length}}项专长</text>
+          <text class="mc-fit">适合："{{item.specialty}}"</text>
         </view>
-        <text class="rtc-title">{{item.title}}</text>
-        <text class="rtc-preview">{{item.preview}}</text>
-        <view class="rtc-footer">
-          <text class="rtc-time">{{item.time}}</text>
-          <text class="rtc-replies">{{item.replyCount}} 回应</text>
+        <view class="mc-actions">
+          <view class="mc-btn mc-btn-primary" bindtap="onDirectChat" data-id="{{item.id}}">直接对话</view>
+          <view class="mc-btn mc-btn-secondary">了解更多</view>
         </view>
-      </view>
-    </view>
-  </view>
-
-  <!-- 最新讨论 -->
-  <view class="square-section">
-    <view class="section-header">
-      <text class="section-title">最新讨论</text>
-    </view>
-
-    <view class="discussion-list">
-      <view class="discussion-item" wx:for="{{discussList}}" wx:key="id" bindtap="onDiscussTap" data-id="{{item.id}}">
-        <text class="discussion-emoji">{{item.emoji}}</text>
-        <view class="discussion-content">
-          <text class="discussion-title">{{item.title}}</text>
-          <text class="discussion-author">{{item.author}} · {{item.time}}</text>
-        </view>
-        <text class="discussion-arrow">›</text>
       </view>
     </view>
   </view>

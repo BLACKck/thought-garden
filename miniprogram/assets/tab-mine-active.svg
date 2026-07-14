@@ -1,0 +1,5 @@
+<!-- 我的 Tab 图标 (选中) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <circle cx="20" cy="14" r="6" fill="#4A7C59" stroke="#4A7C59" stroke-width="1"/>
+  <path d="M8 36 c0 -6 5.4 -10 12 -10 s12 4 12 10" stroke="#4A7C59" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>

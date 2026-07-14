@@ -1,52 +1,52 @@
-<view class="page-journey page-safe-top">
-  <!-- 疗愈进度环 -->
-  <view class="journey-progress">
-    <view class="progress-ring-container">
-      <view class="progress-ring">
-        <view class="ring-bg"></view>
-        <view class="ring-progress" style="clip-path: inset(0 0 {{100 - data.healingLevel}}% 0);"></view>
-      </view>
-      <view class="ring-center">
-        <text class="ring-value">{{data.healingLevel}}</text>
-        <text class="ring-label">疗愈度</text>
-      </view>
-    </view>
-    <view class="progress-stats">
-      <view class="stat-item">
-        <text class="stat-value">{{data.totalSessions}}</text>
-        <text class="stat-label">对话次数</text>
-      </view>
-      <view class="stat-divider"></view>
-      <view class="stat-item">
-        <text class="stat-value">{{data.streakDays}}</text>
-        <text class="stat-label">连续天数</text>
-      </view>
-    </view>
-  </view>
+<!--pages/journey/journey.wxml-->
+<view class="page-journey">
+  <view class="journey-content">
+    <text class="journey-title">疗愈旅程</text>
 
-  <!-- 疗愈历程时间线 -->
-  <view class="journey-timeline">
-    <text class="timeline-title">疗愈历程</text>
-    <view class="timeline-items">
-      <view class="timeline-item" wx:for="{{timeline}}" wx:key="id">
-        <view class="timeline-dot" style="background: {{item.color}}"></view>
-        <view class="timeline-content">
-          <text class="timeline-master">{{item.master}}</text>
-          <text class="timeline-text">{{item.text}}</text>
-          <text class="timeline-time">{{item.time}}</text>
+    <!-- 进行中的旅程 -->
+    <text class="journey-section-title">进行中的旅程</text>
+    <view class="journey-card">
+      <view class="jc-header">
+        <view class="jc-icon">🌀</view>
+        <view class="jc-info">
+          <text class="jc-name">走出焦虑</text>
+          <text class="jc-desc">卡尼曼 · 奥勒留 · 荣格 · 斯金纳</text>
         </view>
       </view>
+      <view class="jc-tags">
+        <view class="jt jt-cognitive">认知</view>
+        <view class="jt jt-stoic">斯多葛</view>
+        <view class="jt jt-depth">深度心理</view>
+        <view class="jt jt-behavior">行为</view>
+      </view>
+      <view class="jc-progress-bar">
+        <view class="jc-progress-fill" style="width: 57%;"></view>
+      </view>
+      <text class="jc-progress-text">4 / 7 次完成</text>
     </view>
-  </view>
 
-  <!-- 洞察卡片入口 -->
-  <view class="journey-insights">
-    <text class="timeline-title">洞察卡片</text>
-    <view class="insight-cards">
-      <view class="insight-card" wx:for="{{insights}}" wx:key="id">
-        <text class="insight-emoji">{{item.emoji}}</text>
-        <text class="insight-quote">{{item.quote}}</text>
-        <text class="insight-author">{{item.author}}</text>
+    <!-- 推荐旅程 -->
+    <text class="journey-section-title">推荐旅程</text>
+    <view class="rec-grid">
+      <view class="rec-card">
+        <view class="rec-icon">📊</view>
+        <text class="rec-name">重建自信</text>
+        <text class="rec-desc">2-3 周</text>
+      </view>
+      <view class="rec-card">
+        <view class="rec-icon">💕</view>
+        <text class="rec-name">学会爱自己</text>
+        <text class="rec-desc">3-4 周</text>
+      </view>
+      <view class="rec-card">
+        <view class="rec-icon">🏫</view>
+        <text class="rec-name">职场压力管理</text>
+        <text class="rec-desc">2-3 周</text>
+      </view>
+      <view class="rec-card">
+        <view class="rec-icon">💔</view>
+        <text class="rec-name">处理失恋</text>
+        <text class="rec-desc">2-4 周</text>
       </view>
     </view>
   </view>

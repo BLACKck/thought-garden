@@ -1,115 +1,120 @@
-/* ========== 空状态 ========== */
-.chat-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 120rpx;
+/* pages/chat/chat.wxss */
+.page-chat {
+  min-height: 100vh;
+  background: #F7F3EE;
 }
 
-.empty-emoji {
-  font-size: 100rpx;
-  margin-bottom: 32rpx;
-  opacity: 0.6;
+.chat-content {
+  padding: 0 32rpx;
 }
 
-.empty-title {
-  font-size: 32rpx;
-  font-weight: 600;
+.chat-title {
+  font-size: 44rpx;
+  font-weight: 700;
   color: #2C2C2C;
-  margin-bottom: 12rpx;
+  display: block;
+  padding: 32rpx 0;
 }
 
-.empty-desc {
+.list-group-title {
   font-size: 26rpx;
   color: #999999;
-  text-align: center;
-  line-height: 1.5;
+  padding: 24rpx 0 16rpx;
+  display: block;
 }
 
-/* ========== 对话列表 ========== */
-.chat-list {
-  padding-bottom: 48rpx;
-}
-
-.chat-item {
+.list-item {
   display: flex;
   align-items: center;
-  gap: 24rpx;
-  padding: 28rpx 32rpx;
+  gap: 20rpx;
+  padding: 24rpx;
   background: #FFFFFF;
-  border-bottom: 1rpx solid #F5F2ED;
-  transition: background 150ms ease;
+  border-radius: 16rpx;
+  margin-bottom: 12rpx;
+  border: 1rpx solid #E8E2D8;
 }
 
-.chat-item:active {
+.list-item:active {
   background: #F9F7F4;
 }
 
-.chat-avatars {
-  display: flex;
-  align-items: center;
+.list-item--roundtable {
+  flex-direction: column;
+  align-items: stretch;
 }
 
-.chat-avatar {
-  width: 80rpx;
-  height: 80rpx;
+.list-item-avatars {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.la-circle {
+  width: 88rpx;
+  height: 88rpx;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 3rpx solid #FFFFFF;
-}
-
-.chat-avatar-emoji {
   font-size: 36rpx;
+  border: 4rpx solid #FFFFFF;
 }
 
-.chat-info {
+.list-item-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: #FFF3DB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
+.list-item-main {
   flex: 1;
   min-width: 0;
 }
 
-.chat-info-top {
+.list-item-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 8rpx;
 }
 
-.chat-master-names {
+.list-item-name {
   font-size: 28rpx;
   font-weight: 600;
   color: #2C2C2C;
+  flex: 1;
+  min-width: 0;
 }
 
-.chat-time {
+.list-item-time {
   font-size: 22rpx;
   color: #999999;
   flex-shrink: 0;
 }
 
-.chat-last-msg {
+.list-item-preview {
+  border-radius: 16rpx;
+  padding: 16rpx 20rpx;
+  font-size: 24rpx;
+  line-height: 1.5;
+  color: #2C2C2C;
+}
+
+.list-item-preview-text {
+  font-size: 26rpx;
+  color: #767676;
+  display: block;
+  line-height: 1.4;
+}
+
+.list-item-extra {
   font-size: 24rpx;
   color: #767676;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.chat-unread {
-  flex-shrink: 0;
-}
-
-.unread-badge {
-  min-width: 36rpx;
-  height: 36rpx;
-  padding: 0 10rpx;
-  background: #DC2626;
-  border-radius: 18rpx;
-  font-size: 20rpx;
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
+  display: block;
+  margin-top: 4rpx;
 }

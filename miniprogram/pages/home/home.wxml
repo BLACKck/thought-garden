@@ -1,48 +1,24 @@
-<view class="page-home page-safe-top">
-  <!-- 顶部装饰区域 -->
+<!--pages/home/home.wxml-->
+<view class="page-home">
+  <!-- 禅意留白欢迎区 -->
   <view class="home-hero">
     <view class="hero-decoration">
       <view class="deco-circle deco-circle--1"></view>
       <view class="deco-circle deco-circle--2"></view>
       <view class="deco-circle deco-circle--3"></view>
     </view>
-    <text class="hero-emoji">🌿</text>
+    <text class="hero-leaf">🌿</text>
     <text class="hero-greeting">你好，欢迎来到</text>
     <text class="hero-title">思想者花园</text>
-    <text class="hero-subtitle">与智者对话，寻得内心的平静</text>
-  </view>
-
-  <!-- 大师群像 -->
-  <view class="home-masters">
-    <text class="section-label">遇见你的心灵导师</text>
-    <view class="masters-grid">
-      <view
-        class="master-portrait"
-        wx:for="{{masterList}}"
-        wx:key="id"
-        bindtap="onMasterTap"
-        data-id="{{item.id}}"
-        style="--mp-color: {{item.color}}; --mp-bg: {{item.colorLight}}"
-      >
-        <view class="mp-avatar" style="background: {{item.colorLight}}">
-          <text class="mp-emoji">{{item.emoji}}</text>
-        </view>
-        <text class="mp-name">{{item.name}}</text>
-        <text class="mp-role">{{item.specialty}}</text>
-      </view>
+    <text class="hero-subtitle">在这里，有一位大师愿意听你说说心里话</text>
+    <view class="hero-actions">
+      <tg-button text="和大师聊聊天" type="primary" size="large" bind:click="onStartChat"/>
+      <tg-button text="浏览广场" type="ghost" size="large" bind:click="onGoSquare"/>
     </view>
   </view>
 
-  <!-- 功能入口 -->
-  <view class="home-actions">
-    <tg-button text="开始倾诉困扰" type="primary" size="large" bind:click="onStartChat"/>
-    <view class="home-actions-spacer"></view>
-    <tg-button text="浏览广场" type="secondary" size="large" bind:click="onGoSquare"/>
-  </view>
-
-  <!-- 底部装饰 -->
-  <view class="home-footer-deco">
-    <view class="footer-line"></view>
-    <text class="footer-text">让智慧之光照亮内心</text>
+  <!-- 底部免责声明 -->
+  <view class="home-footer">
+    <text class="footer-text">AI 模拟思想者对话，不构成专业心理咨询</text>
   </view>
 </view>

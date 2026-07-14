@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "对话",
-  "usingComponents": {}
+  "usingComponents": {
+    "tg-button": "/components/tg-button/tg-button"
+  }
 }
