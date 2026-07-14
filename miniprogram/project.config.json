@@ -1,25 +1,13 @@
 {
-  "setting": {
-    "es6": true,
-    "postcss": true,
-    "minified": true,
-    "uglifyFileName": false,
-    "enhance": true,
-    "packNpmRelationList": [],
-    "babelSetting": {
-      "ignore": [],
-      "disablePlugins": [],
-      "outputPath": ""
-    },
-    "useCompilerPlugins": false,
-    "minifyWXML": true
-  },
-  "compileType": "miniprogram",
-  "simulatorPluginLibVersion": {},
+  "description": "思想者花园 - 心理咨询与哲学疗愈",
   "packOptions": {
     "ignore": [],
-    "include": []
+    "include": {
+      "dir": [],
+      "file": [],
+      "extname": []
+    }
   },
-  "appid": "wxd8a546684c618246",
-  "editorSetting": {}
+  "miniprogramRoot": "./",
+  "compileType": "miniprogram"
 }

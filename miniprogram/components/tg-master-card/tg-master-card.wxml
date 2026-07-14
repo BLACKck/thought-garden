@@ -1,0 +1,24 @@
+<view
+  class="master-card {{selected ? 'master-card--selected' : ''}}"
+  style="--mc-color: {{masterColor}}; --mc-color-light: {{masterColorLight}}"
+  bindtap="onToggle"
+>
+  <!-- Checkbox -->
+  <view class="master-checkbox" style="{{selected ? 'background:' + masterColor : ''}}">
+    <view wx:if="{{selected}}" class="checkmark">✓</view>
+  </view>
+
+  <!-- Avatar -->
+  <view class="master-avatar" style="background: {{avatarBg}}">
+    <text class="master-emoji">{{emoji}}</text>
+  </view>
+
+  <!-- Info -->
+  <view class="master-info">
+    <view class="master-name">{{name}}</view>
+    <view class="master-title">{{title}}</view>
+  </view>
+
+  <!-- Specialty badge -->
+  <tg-badge text="{{specialty}}" variant="accent" wx:if="{{showBadge}}" style="--badge-color: {{masterColor}}"/>
+</view>

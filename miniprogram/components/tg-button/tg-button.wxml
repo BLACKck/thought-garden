@@ -1,0 +1,9 @@
+<button
+  class="tg-button tg-button--{{type}} tg-button--{{size}} {{loading ? 'tg-button--loading' : ''}} {{disabled ? 'tg-button--disabled' : ''}} {{className}}"
+  style="{{customStyle}}"
+  disabled="{{disabled || loading}}"
+  loading="{{loading}}"
+  bindtap="onClick"
+>
+  <text class="tg-button-text">{{text}}</text>
+</button>

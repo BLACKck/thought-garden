@@ -1,0 +1,5 @@
+<!-- 首页 Tab 图标 (选中) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <path d="M6 20 L20 8 L34 20" stroke="#4A7C59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M12 17 v13 h16 v-13" stroke="#4A7C59" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>

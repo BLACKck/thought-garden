@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "tg-card": "../../components/tg-card/tg-card",
+    "tg-button": "../../components/tg-button/tg-button"
+  },
+  "navigationBarTitleText": "我的"
+}

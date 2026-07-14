@@ -1,0 +1,3 @@
+<view class="tg-badge tg-badge--{{variant}} {{className}}">
+  <text class="tg-badge-text">{{text}}</text>
+</view>

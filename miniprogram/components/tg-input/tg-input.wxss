@@ -1,0 +1,56 @@
+.tg-input {
+  width: 100%;
+  min-height: 88rpx;
+  height: 88rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: #2C2C2C;
+  background: #FFFFFF;
+  border: 2rpx solid #E8E2D8;
+  border-radius: 16rpx;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.tg-input--error {
+  border-color: #DC2626;
+}
+
+.tg-input:focus {
+  border-color: #4A7C59;
+  box-shadow: 0 0 0 4rpx rgba(74, 124, 89, 0.1);
+}
+
+.tg-input-placeholder {
+  color: #999999;
+  font-size: 28rpx;
+}
+
+.tg-input-label {
+  margin-top: 16rpx;
+  margin-bottom: 8rpx;
+}
+
+.tg-input-label-text {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #2C2C2C;
+}
+
+.tg-input-error {
+  margin-top: 8rpx;
+}
+
+.tg-input-error-text {
+  font-size: 22rpx;
+  color: #DC2626;
+}
+
+.tg-input-helper {
+  margin-top: 8rpx;
+}
+
+.tg-input-helper-text {
+  font-size: 22rpx;
+  color: #767676;
+}

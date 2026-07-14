@@ -1,0 +1,58 @@
+<view class="page-mine page-safe-top">
+  <!-- 用户信息卡片 -->
+  <view class="mine-profile">
+    <view class="profile-avatar">
+      <view class="avatar-circle">
+        <text class="avatar-emoji">🌿</text>
+      </view>
+    </view>
+    <view class="profile-info">
+      <text class="profile-name">花园旅者</text>
+      <text class="profile-desc">在思想的花园中漫步</text>
+    </view>
+    <view class="profile-stats">
+      <view class="ps-item">
+        <text class="ps-value">{{data.totalSessions}}</text>
+        <text class="ps-label">对话</text>
+      </view>
+      <view class="ps-divider"></view>
+      <view class="ps-item">
+        <text class="ps-value">{{data.totalInsights}}</text>
+        <text class="ps-label">洞察</text>
+      </view>
+      <view class="ps-divider"></view>
+      <view class="ps-item">
+        <text class="ps-value">{{data.streakDays}}</text>
+        <text class="ps-label">连续</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="mine-quick-actions">
+    <view class="qa-item" wx:for="{{data.quickActions}}" wx:key="id" bindtap="onQuickAction" data-url="{{item.url}}">
+      <text class="qa-emoji">{{item.emoji}}</text>
+      <text class="qa-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <tg-card class="mine-section">
+    <text class="section-title">设置</text>
+    <view class="menu-list">
+      <view class="menu-item" wx:for="{{data.settings}}" wx:key="id" bindtap="onMenuTap" data-id="{{item.id}}">
+        <view class="menu-left">
+          <text class="menu-emoji">{{item.emoji}}</text>
+          <text class="menu-text">{{item.label}}</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </tg-card>
+
+  <!-- 关于 -->
+  <view class="mine-about">
+    <text class="about-app">思想者花园 v1.0.0</text>
+    <text class="about-desc">与智者对话，寻得内心的平静</text>
+  </view>
+</view>

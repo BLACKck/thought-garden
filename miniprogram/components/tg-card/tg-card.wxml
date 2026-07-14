@@ -1,0 +1,11 @@
+<view class="tg-card {{className}}" style="{{customStyle}}" bindtap="onClick">
+  <view wx:if="{{title}}" class="tg-card-header">
+    <text class="tg-card-title">{{title}}</text>
+  </view>
+  <view class="tg-card-body">
+    <slot></slot>
+  </view>
+  <view wx:if="{{footer}}" class="tg-card-footer">
+    <text class="tg-card-footer-text">{{footer}}</text>
+  </view>
+</view>

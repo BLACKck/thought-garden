@@ -1,0 +1,45 @@
+<view class="page-chat page-safe-top">
+  <!-- 空状态 -->
+  <view wx:if="{{conversations.length === 0}}" class="chat-empty">
+    <text class="empty-emoji">💬</text>
+    <text class="empty-title">还没有对话</text>
+    <text class="empty-desc">去倾诉你的困扰，开启一段疗愈之旅</text>
+    <tg-button text="开始倾诉" type="primary" bind:click="onGoInput" style="margin-top: 48rpx"/>
+  </view>
+
+  <!-- 对话列表 -->
+  <view wx:else class="chat-list">
+    <view
+      class="chat-item"
+      wx:for="{{conversations}}"
+      wx:key="id"
+      bindtap="onChatTap"
+      data-id="{{item.id}}"
+    >
+      <!-- 大师头像组 -->
+      <view class="chat-avatars">
+        <view
+          wx:for="{{item.masters}}"
+          wx:key="id"
+          wx:for-item="m"
+          class="chat-avatar"
+          style="background: {{m.colorLight}}; margin-left: {{m === item.masters[0] ? 0 : '-16rpx'}}"
+        >
+          <text class="chat-avatar-emoji">{{m.emoji}}</text>
+        </view>
+      </view>
+
+      <view class="chat-info">
+        <view class="chat-info-top">
+          <text class="chat-master-names">{{item.masterNames}}</text>
+          <text class="chat-time">{{item.time}}</text>
+        </view>
+        <text class="chat-last-msg">{{item.lastMessage}}</text>
+      </view>
+
+      <view class="chat-unread" wx:if="{{item.unread > 0}}">
+        <view class="unread-badge">{{item.unread > 9 ? '9+' : item.unread}}</view>
+      </view>
+    </view>
+  </view>
+</view>

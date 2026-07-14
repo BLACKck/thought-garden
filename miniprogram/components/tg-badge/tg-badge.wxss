@@ -1,0 +1,43 @@
+.tg-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+  border-radius: 12rpx;
+  line-height: 1;
+}
+
+.tg-badge--accent {
+  background: #E8F0E4;
+  color: #4A7C59;
+}
+
+.tg-badge--success {
+  background: #DCFCE7;
+  color: #16A34A;
+}
+
+.tg-badge--warning {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+.tg-badge--error {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+
+.tg-badge--info {
+  background: #DBEAFE;
+  color: #2563EB;
+}
+
+.tg-badge--neutral {
+  background: #F5F5F5;
+  color: #767676;
+}
+
+.tg-badge-text {
+  white-space: nowrap;
+}

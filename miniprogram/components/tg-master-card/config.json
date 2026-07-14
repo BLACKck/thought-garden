@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "tg-badge": "../tg-badge/tg-badge"
+  }
+}

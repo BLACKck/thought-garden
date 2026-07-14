@@ -1,0 +1,87 @@
+.tg-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 44rpx;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-weight: 600;
+  transition: all 150ms ease-out;
+  margin: 0;
+  padding: 0;
+  line-height: normal;
+}
+
+.tg-button::after {
+  border: none;
+}
+
+/* --- 主按钮 --- */
+.tg-button--primary {
+  height: 88rpx;
+  font-size: 32rpx;
+  color: #FFFFFF;
+  background-color: #4A7C59;
+  box-shadow: 0 8rpx 24rpx rgba(74, 124, 89, 0.3);
+}
+
+.tg-button--primary:active:not(.tg-button--disabled) {
+  background-color: #3A6347;
+  transform: scale(0.98);
+}
+
+/* --- 次按钮 --- */
+.tg-button--secondary {
+  height: 88rpx;
+  font-size: 32rpx;
+  color: #4A7C59;
+  background-color: #FFFFFF;
+  border: 2rpx solid #4A7C59;
+}
+
+.tg-button--secondary:active:not(.tg-button--disabled) {
+  background-color: #E8F0E4;
+  transform: scale(0.98);
+}
+
+/* --- 文字按钮 --- */
+.tg-button--text {
+  height: 64rpx;
+  font-size: 28rpx;
+  color: #4A7C59;
+  background: transparent;
+  padding: 0 16rpx;
+}
+
+.tg-button--text:active:not(.tg-button--disabled) {
+  background-color: #E8F0E4;
+}
+
+/* --- 尺寸 --- */
+.tg-button--small {
+  height: 64rpx;
+  font-size: 24rpx;
+  padding: 0 24rpx;
+}
+
+.tg-button--large {
+  height: 100rpx;
+  font-size: 36rpx;
+  padding: 0 64rpx;
+}
+
+/* --- 禁用态 --- */
+.tg-button--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* --- 加载中 --- */
+.tg-button--loading {
+  opacity: 0.7;
+}
+
+/* --- 文字 --- */
+.tg-button-text {
+  white-space: nowrap;
+}

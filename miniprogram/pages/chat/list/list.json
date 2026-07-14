@@ -1,6 +1,0 @@
-{
-  "usingComponents": {
-    "empty-state": "/components/empty-state/index"
-  },
-  "navigationBarTitleText": "我的对话"
-}

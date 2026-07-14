@@ -1,0 +1,183 @@
+/* 页面容器 */
+.page-home {
+  min-height: 100vh;
+  background: #F7F3EE;
+  padding: 32rpx;
+  padding-top: env(safe-area-inset-top);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========== 英雄区 ========== */
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 48rpx;
+  padding-bottom: 64rpx;
+  position: relative;
+}
+
+.hero-decoration {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1rpx solid #E8E2D8;
+}
+
+.deco-circle--1 {
+  width: 400rpx;
+  height: 400rpx;
+  top: -100rpx;
+  right: -150rpx;
+  opacity: 0.3;
+}
+
+.deco-circle--2 {
+  width: 300rpx;
+  height: 300rpx;
+  top: 20rpx;
+  left: -120rpx;
+  opacity: 0.2;
+}
+
+.deco-circle--3 {
+  width: 200rpx;
+  height: 200rpx;
+  bottom: -50rpx;
+  right: -80rpx;
+  opacity: 0.25;
+}
+
+.hero-emoji {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-greeting {
+  font-size: 28rpx;
+  color: #767676;
+  margin-bottom: 8rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #2C2C2C;
+  letter-spacing: 4rpx;
+  margin-bottom: 16rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-subtitle {
+  font-size: 26rpx;
+  color: #767676;
+  text-align: center;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== 大师群像 ========== */
+.home-masters {
+  margin-bottom: 48rpx;
+}
+
+.section-label {
+  font-size: 26rpx;
+  color: #999999;
+  letter-spacing: 2rpx;
+  margin-bottom: 24rpx;
+  display: block;
+}
+
+.masters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24rpx;
+}
+
+.master-portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 16rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  border: 1rpx solid #E8E2D8;
+}
+
+.mp-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.mp-emoji {
+  font-size: 48rpx;
+}
+
+.mp-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #2C2C2C;
+  margin-bottom: 4rpx;
+}
+
+.mp-role {
+  font-size: 20rpx;
+  color: #767676;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* ========== 功能入口 ========== */
+.home-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  margin-bottom: 48rpx;
+}
+
+.home-actions-spacer {
+  height: 16rpx;
+}
+
+/* ========== 底部装饰 ========== */
+.home-footer-deco {
+  margin-top: auto;
+  text-align: center;
+  padding-bottom: 48rpx;
+}
+
+.footer-line {
+  width: 120rpx;
+  height: 1rpx;
+  background: #E8E2D8;
+  margin: 0 auto 24rpx;
+}
+
+.footer-text {
+  font-size: 22rpx;
+  color: #999999;
+  letter-spacing: 2rpx;
+}

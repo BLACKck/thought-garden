@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "tg-card": "../../components/tg-card/tg-card",
+    "tg-badge": "../../components/tg-badge/tg-badge",
+    "tg-button": "../../components/tg-button/tg-button"
+  },
+  "navigationBarTitleText": "疗愈旅程"
+}

@@ -1,0 +1,177 @@
+/* ========== 搜索栏 ========== */
+.square-search {
+  padding: 24rpx 0;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  height: 80rpx;
+  background: #FFFFFF;
+  border-radius: 40rpx;
+  padding: 0 32rpx;
+  border: 1rpx solid #E8E2D8;
+}
+
+.search-icon {
+  font-size: 28rpx;
+  opacity: 0.5;
+}
+
+.search-placeholder {
+  flex: 1;
+  font-size: 28rpx;
+  color: #999999;
+}
+
+/* ========== 通用区块 ========== */
+.square-section {
+  margin-bottom: 48rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2C2C2C;
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: #4A7C59;
+}
+
+/* ========== 圆桌卡片 ========== */
+.rtc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.rtc-masters {
+  display: flex;
+  align-items: center;
+}
+
+.rtc-master-avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #FFFFFF;
+}
+
+.rtc-master-emoji {
+  font-size: 24rpx;
+}
+
+.rtc-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2C2C2C;
+  margin-bottom: 8rpx;
+  line-height: 1.4;
+}
+
+.rtc-preview {
+  font-size: 26rpx;
+  color: #767676;
+  line-height: 1.5;
+  margin-bottom: 16rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rtc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rtc-time {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.rtc-replies {
+  font-size: 22rpx;
+  color: #4A7C59;
+  font-weight: 500;
+}
+
+.round-table-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  border: 1rpx solid #E8E2D8;
+}
+
+/* ========== 讨论列表 ========== */
+.discussion-list {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  border: 1rpx solid #E8E2D8;
+  overflow: hidden;
+}
+
+.discussion-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid #F5F2ED;
+}
+
+.discussion-item:last-child {
+  border-bottom: none;
+}
+
+.discussion-item:active {
+  background: #F9F7F4;
+}
+
+.discussion-emoji {
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
+.discussion-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.discussion-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #2C2C2C;
+  margin-bottom: 6rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.discussion-author {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.discussion-arrow {
+  font-size: 32rpx;
+  color: #D0CABB;
+  flex-shrink: 0;
+}

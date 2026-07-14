@@ -1,0 +1,6 @@
+{
+  "name": "thought-garden-utils",
+  "version": "1.0.0",
+  "description": "Shared utility functions for Thought Garden mini-program",
+  "main": "index.js"
+}

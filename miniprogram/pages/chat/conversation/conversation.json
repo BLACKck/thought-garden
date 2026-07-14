@@ -1,7 +1,0 @@
-{
-  "usingComponents": {
-    "chat-bubble": "/components/chat-bubble/index",
-    "safety-banner": "/components/safety-banner/index"
-  },
-  "navigationBarTitleText": "对话"
-}

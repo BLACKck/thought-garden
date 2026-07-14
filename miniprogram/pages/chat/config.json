@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "tg-card": "../../components/tg-card/tg-card",
+    "tg-badge": "../../components/tg-badge/tg-badge",
+    "tg-master-card": "../../components/tg-master-card/tg-master-card"
+  },
+  "navigationBarTitleText": "对话"
+}

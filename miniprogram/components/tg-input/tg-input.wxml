@@ -1,0 +1,23 @@
+<textarea
+  class="tg-input {{className}} {{error ? 'tg-input--error' : ''}}"
+  style="{{customStyle}}"
+  placeholder="{{placeholder}}"
+  placeholder-class="tg-input-placeholder"
+  value="{{value}}"
+  maxlength="{{maxlength}}"
+  auto-height="{{autoHeight}}"
+  fixed="{{fixed}}"
+  bindinput="onInput"
+  bindfocus="onFocus"
+  bindblur="onBlur"
+  bindconfirm="onConfirm"
+/>
+<view wx:if="{{label}}" class="tg-input-label">
+  <text class="tg-input-label-text">{{label}}{{required ? ' *' : ''}}</text>
+</view>
+<view wx:if="{{error}}" class="tg-input-error">
+  <text class="tg-input-error-text">{{error}}</text>
+</view>
+<view wx:if="{{helper}}" class="tg-input-helper">
+  <text class="tg-input-helper-text">{{helper}}</text>
+</view>

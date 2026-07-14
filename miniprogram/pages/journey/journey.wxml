@@ -1,0 +1,53 @@
+<view class="page-journey page-safe-top">
+  <!-- 疗愈进度环 -->
+  <view class="journey-progress">
+    <view class="progress-ring-container">
+      <view class="progress-ring">
+        <view class="ring-bg"></view>
+        <view class="ring-progress" style="clip-path: inset(0 0 {{100 - data.healingLevel}}% 0);"></view>
+      </view>
+      <view class="ring-center">
+        <text class="ring-value">{{data.healingLevel}}</text>
+        <text class="ring-label">疗愈度</text>
+      </view>
+    </view>
+    <view class="progress-stats">
+      <view class="stat-item">
+        <text class="stat-value">{{data.totalSessions}}</text>
+        <text class="stat-label">对话次数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{data.streakDays}}</text>
+        <text class="stat-label">连续天数</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 疗愈历程时间线 -->
+  <view class="journey-timeline">
+    <text class="timeline-title">疗愈历程</text>
+    <view class="timeline-items">
+      <view class="timeline-item" wx:for="{{timeline}}" wx:key="id">
+        <view class="timeline-dot" style="background: {{item.color}}"></view>
+        <view class="timeline-content">
+          <text class="timeline-master">{{item.master}}</text>
+          <text class="timeline-text">{{item.text}}</text>
+          <text class="timeline-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 洞察卡片入口 -->
+  <view class="journey-insights">
+    <text class="timeline-title">洞察卡片</text>
+    <view class="insight-cards">
+      <view class="insight-card" wx:for="{{insights}}" wx:key="id">
+        <text class="insight-emoji">{{item.emoji}}</text>
+        <text class="insight-quote">{{item.quote}}</text>
+        <text class="insight-author">{{item.author}}</text>
+      </view>
+    </view>
+  </view>
+</view>

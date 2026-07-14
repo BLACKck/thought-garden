@@ -1,0 +1,49 @@
+<view class="page-growth page-safe-top">
+  <!-- 概览数据 -->
+  <view class="growth-overview">
+    <view class="overview-card">
+      <text class="overview-value">{{data.totalInsights}}</text>
+      <text class="overview-label">洞察总数</text>
+    </view>
+    <view class="overview-card">
+      <text class="overview-value">{{data.patternCount}}</text>
+      <text class="overview-label">模式识别</text>
+    </view>
+    <view class="overview-card">
+      <text class="overview-value">{{data.growthScore}}</text>
+      <text class="overview-label">成长指数</text>
+    </view>
+  </view>
+
+  <!-- 情绪趋势 -->
+  <tg-card title="情绪趋势" elevated class="growth-section">
+    <view class="trend-chart">
+      <view class="trend-bar" wx:for="{{data.weeklyMood}}" wx:key="day" style="height: {{item.height}}%;">
+        <text class="trend-bar-label">{{item.day}}</text>
+        <text class="trend-bar-value">{{item.value}}</text>
+      </view>
+    </view>
+  </tg-card>
+
+  <!-- 大师互动统计 -->
+  <tg-card title="大师互动" elevated class="growth-section">
+    <view class="master-stats">
+      <view class="master-stat-item" wx:for="{{data.masterStats}}" wx:key="id">
+        <view class="ms-avatar" style="background: {{item.colorLight}}">
+          <text class="ms-emoji">{{item.emoji}}</text>
+        </view>
+        <text class="ms-name">{{item.name}}</text>
+        <text class="ms-count">{{item.count}} 次对话</text>
+      </view>
+    </view>
+  </tg-card>
+
+  <!-- 成长标签 -->
+  <tg-card title="成长标签" elevated class="growth-section">
+    <view class="badges-grid">
+      <view class="badge-item" wx:for="{{data.badges}}" wx:key="id">
+        <tg-badge text="{{item.label}}" variant="{{item.variant}}"/>
+      </view>
+    </view>
+  </tg-card>
+</view>

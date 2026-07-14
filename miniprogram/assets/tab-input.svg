@@ -1,0 +1,5 @@
+<!-- 倾诉 Tab 图标 (未选中) — 笔/书写 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <path d="M10 30 L28 10 L30 12 L12 30 Z" stroke="#999999" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <line x1="8" y1="32" x2="14" y2="32" stroke="#999999" stroke-width="2" stroke-linecap="round"/>
+</svg>

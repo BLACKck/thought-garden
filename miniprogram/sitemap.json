@@ -1,9 +1,9 @@
 {
-  "description": "思想者花园的 sitemap 配置文件",
-  "rules": [
-    {
-      "action": "allow",
-      "page": "*"
-    }
-  ]
+  "desc": "关于本文件的详细信息",
+  "settings": {},
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "condition": {}
 }

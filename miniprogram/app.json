@@ -1,51 +1,58 @@
 {
   "pages": [
-    "pages/index/index",
-    "pages/master/detail/detail",
-    "pages/chat/list/list",
-    "pages/chat/conversation/conversation",
-    "pages/journey/list/list",
-    "pages/growth/index/index",
-    "pages/mine/index/index"
+    "pages/home/index",
+    "pages/square/index",
+    "pages/input/index",
+    "pages/chat/index",
+    "pages/journey/index",
+    "pages/growth/index",
+    "pages/mine/index"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#FDF9F4",
-    "navigationBarTextStyle": "black",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F7F3EE",
     "navigationBarTitleText": "思想者花园",
-    "backgroundColor": "#FDF9F4",
-    "backgroundTextStyle": "dark",
-    "enablePullDownRefresh": false
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F3EE"
   },
   "tabBar": {
-    "custom": true,
-    "color": "#A89585",
-    "selectedColor": "#C4A882",
-    "backgroundColor": "#ffffff",
+    "color": "#999999",
+    "selectedColor": "#4A7C59",
+    "backgroundColor": "#FFFFFF",
     "borderStyle": "white",
     "list": [
       {
-        "pagePath": "pages/index/index",
-        "text": "广场"
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "assets/tab-home.png",
+        "selectedIconPath": "assets/tab-home-active.png"
       },
       {
-        "pagePath": "pages/chat/list/list",
-        "text": "对话"
+        "pagePath": "pages/square/index",
+        "text": "广场",
+        "iconPath": "assets/tab-square.png",
+        "selectedIconPath": "assets/tab-square-active.png"
       },
       {
-        "pagePath": "pages/journey/list/list",
-        "text": "旅程"
+        "pagePath": "pages/input/index",
+        "text": "倾诉",
+        "iconPath": "assets/tab-input.png",
+        "selectedIconPath": "assets/tab-input-active.png"
       },
       {
-        "pagePath": "pages/growth/index/index",
-        "text": "成长"
+        "pagePath": "pages/chat/index",
+        "text": "对话",
+        "iconPath": "assets/tab-chat.png",
+        "selectedIconPath": "assets/tab-chat-active.png"
       },
       {
-        "pagePath": "pages/mine/index/index",
-        "text": "我的"
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "assets/tab-mine.png",
+        "selectedIconPath": "assets/tab-mine-active.png"
       }
     ]
   },
   "sitemapLocation": "sitemap.json",
-  "style": "v2",
-  "lazyCodeLoading": "requiredComponents"
+  "style": "v2"
 }
