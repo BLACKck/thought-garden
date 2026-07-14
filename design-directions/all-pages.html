@@ -844,7 +844,7 @@ body {
     </div>
   </div>
 
-  <!-- ===== 3. ROUTING (邀请确认) ===== -->
+  <!-- ===== 4. ROUTING (邀请确认) ===== -->
   <div id="page-routing" class="main-page">
     <div class="chat-page-inner">
       <div class="chat-header">
@@ -870,34 +870,39 @@ body {
         <div style="font-size:11px;color:var(--text-secondary);text-align:center;margin-bottom:10px;">
           已选 <b style="color:var(--accent);">3</b> 位 · 还可添加最多 <b>3</b> 位
         </div>
-        <!-- 大师卡片列表 -->
+        <!-- 大师卡片列表 - 统一为添加大师风格的 checkbox -->
         <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
           <!-- 卡尼曼 - 默认选中 -->
-          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid #2563EB;border-radius:12px;padding:12px 14px;position:relative;">
-            <div style="position:absolute;top:-8px;left:-8px;width:20px;height:20px;background:#2563EB;border-radius:50%;display:flex;align-items:center;justify-content:center;"><span style="font-size:11px;color:white;font-weight:700;">✓</span></div>
+          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid #2563EB;border-radius:12px;padding:12px 14px;cursor:pointer;" onclick="this.style.borderColor='#2563EB';this.querySelector('.sel-check').style.display='flex';this.querySelector('.sel-circle').style.display='none';">
+            <div class="sel-check" style="display:flex;width:24px;height:24px;background:#2563EB;border-radius:50%;flex-shrink:0;align-items:center;justify-content:center;"><span style="font-size:13px;color:white;font-weight:700;">✓</span></div>
+            <div class="sel-circle" style="display:none;width:24px;height:24px;border:2px solid #2563EB;border-radius:50%;flex-shrink:0;"></div>
             <div style="width:40px;height:40px;border-radius:50%;background:#E3F0FD;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">&#x1F4CA;</div>
             <div style="flex:1;"><div style="font-size:14px;font-weight:600;">卡尼曼</div><div style="font-size:11px;color:var(--text-secondary);">认知心理学家</div></div>
-            <div style="font-size:11px;color:#2563EB;font-weight:500;background:#E3F0FD;padding:2px 8px;border-radius:4px;">识别认知偏差</div>
+            <div style="font-size:11px;color:#2563EB;font-weight:500;">识别认知偏差</div>
           </div>
           <!-- 奥勒留 - 默认选中 -->
-          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid #DC2626;border-radius:12px;padding:12px 14px;position:relative;">
-            <div style="position:absolute;top:-8px;left:-8px;width:20px;height:20px;background:#DC2626;border-radius:50%;display:flex;align-items:center;justify-content:center;"><span style="font-size:11px;color:white;font-weight:700;">✓</span></div>
+          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid #DC2626;border-radius:12px;padding:12px 14px;cursor:pointer;" onclick="this.style.borderColor='#DC2626';this.querySelector('.sel-check').style.display='flex';this.querySelector('.sel-circle').style.display='none';">
+            <div class="sel-check" style="display:flex;width:24px;height:24px;background:#DC2626;border-radius:50%;flex-shrink:0;align-items:center;justify-content:center;"><span style="font-size:13px;color:white;font-weight:700;">✓</span></div>
+            <div class="sel-circle" style="display:none;width:24px;height:24px;border:2px solid #DC2626;border-radius:50%;flex-shrink:0;"></div>
             <div style="width:40px;height:40px;border-radius:50%;background:#FDE8E8;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">&#x1F3F5;</div>
             <div style="flex:1;"><div style="font-size:14px;font-weight:600;">奥勒留</div><div style="font-size:11px;color:var(--text-secondary);">斯多葛哲学家</div></div>
-            <div style="font-size:11px;color:#DC2626;font-weight:500;background:#FDE8E8;padding:2px 8px;border-radius:4px;">区分可控与不可控</div>
+            <div style="font-size:11px;color:#DC2626;font-weight:500;">区分可控与不可控</div>
           </div>
           <!-- 荣格 - 默认选中 -->
-          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid #D97706;border-radius:12px;padding:12px 14px;position:relative;">
-            <div style="position:absolute;top:-8px;left:-8px;width:20px;height:20px;background:#D97706;border-radius:50%;display:flex;align-items:center;justify-content:center;"><span style="font-size:11px;color:white;font-weight:700;">✓</span></div>
+          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid #D97706;border-radius:12px;padding:12px 14px;cursor:pointer;" onclick="this.style.borderColor='#D97706';this.querySelector('.sel-check').style.display='flex';this.querySelector('.sel-circle').style.display='none';">
+            <div class="sel-check" style="display:flex;width:24px;height:24px;background:#D97706;border-radius:50%;flex-shrink:0;align-items:center;justify-content:center;"><span style="font-size:13px;color:white;font-weight:700;">✓</span></div>
+            <div class="sel-circle" style="display:none;width:24px;height:24px;border:2px solid #D97706;border-radius:50%;flex-shrink:0;"></div>
             <div style="width:40px;height:40px;border-radius:50%;background:#FFF3DB;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">&#x1F9EA;</div>
             <div style="flex:1;"><div style="font-size:14px;font-weight:600;">荣格</div><div style="font-size:11px;color:var(--text-secondary);">深度心理学家</div></div>
-            <div style="font-size:11px;color:#D97706;font-weight:500;background:#FFF3DB;padding:2px 8px;border-radius:4px;">探索深层心理模式</div>
+            <div style="font-size:11px;color:#D97706;font-weight:500;">探索深层心理模式</div>
           </div>
-          <!-- 斯金纳 - 可取消 -->
-          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;opacity:0.6;">
+          <!-- 斯金纳 - 未选中 -->
+          <div style="display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;" onclick="this.style.borderColor='#16A34A';this.querySelector('.sel-check').style.display='flex';this.querySelector('.sel-circle').style.display='none';">
+            <div class="sel-check" style="display:none;width:24px;height:24px;background:#16A34A;border-radius:50%;flex-shrink:0;align-items:center;justify-content:center;"><span style="font-size:13px;color:white;font-weight:700;">✓</span></div>
+            <div class="sel-circle" style="display:flex;width:24px;height:24px;border:2px solid var(--border);border-radius:50%;flex-shrink:0;"></div>
             <div style="width:40px;height:40px;border-radius:50%;background:#E8F5E9;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">&#x1F41F;</div>
             <div style="flex:1;"><div style="font-size:14px;font-weight:600;">斯金纳</div><div style="font-size:11px;color:var(--text-secondary);">行为心理学家</div></div>
-            <div style="font-size:11px;color:var(--text-secondary);padding:2px 8px;border-radius:4px;background:var(--bg);">行为习惯改善</div>
+            <div style="font-size:11px;color:#16A34A;font-weight:500;">行为习惯改善</div>
           </div>
         </div>
         <!-- 操作按钮 -->
@@ -914,9 +919,6 @@ body {
         </div>
         <div style="text-align:center;margin-top:8px;">
           <button style="background:none;border:none;color:var(--accent);font-size:12px;font-weight:500;font-family:inherit;cursor:pointer;text-decoration:underline;padding:0;" onclick="showPage('square')">去广场看看其他大师 →</button>
-        </div>
-        <div style="text-align:center;margin-top:6px;">
-          <button style="background:none;border:none;color:var(--text-secondary);font-size:11px;font-family:inherit;cursor:pointer;padding:0;" onclick="showPage('square')">← 去广场看看其他大师</button>
         </div>
       </div>
     </div>

@@ -1,0 +1,5 @@
+<!-- 成长 Tab 图标 (选中) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <polyline points="8,30 16,20 22,25 32,12" stroke="#4A7C59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <polyline points="24,12 32,12 32,20" stroke="#4A7C59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

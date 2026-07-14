@@ -1,0 +1,13 @@
+<!-- 疗愈进度条（环形） -->
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+  <!-- 背景环 -->
+  <circle cx="60" cy="60" r="50" stroke="#E8E2D8" stroke-width="8" fill="none"/>
+  <!-- 进度环 (假设 60%) -->
+  <circle cx="60" cy="60" r="50" stroke="#4A7C59" stroke-width="8" fill="none"
+    stroke-dasharray="188.5 314.16"
+    stroke-linecap="round"
+    transform="rotate(-90 60 60)"/>
+  <!-- 中心文字占位 -->
+  <text x="60" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#2C2C2C">60%</text>
+  <text x="60" y="76" text-anchor="middle" font-size="12" fill="#767676">疗愈度</text>
+</svg>

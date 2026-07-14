@@ -1,0 +1,10 @@
+<!-- 奥勒留头像底色（红色） -->
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <radialGradient id="a" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FEE2E2"/>
+      <stop offset="100%" stop-color="#FECACA"/>
+    </radialGradient>
+  </defs>
+  <circle cx="40" cy="40" r="38" fill="url(#a)"/>
+</svg>

@@ -1,0 +1,12 @@
+<!-- 洞察卡片装饰 — 禅意圆环（莫比乌斯环风格） -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="0 0 200 160" fill="none">
+  <!-- 外圈 -->
+  <ellipse cx="100" cy="80" rx="80" ry="55" stroke="#E8E2D8" stroke-width="1.5" fill="none"/>
+  <!-- 内圈（苔绿） -->
+  <ellipse cx="100" cy="80" rx="55" ry="38" stroke="#4A7C59" stroke-width="2" fill="none" opacity="0.5"/>
+  <!-- 中心点 -->
+  <circle cx="100" cy="80" r="4" fill="#4A7C59" opacity="0.7"/>
+  <!-- 装饰弧线 -->
+  <path d="M20 80 Q100 10 180 80" stroke="#E8E2D8" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+  <path d="M20 80 Q100 150 180 80" stroke="#E8E2D8" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+</svg>

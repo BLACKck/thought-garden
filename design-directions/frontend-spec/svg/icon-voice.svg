@@ -1,0 +1,9 @@
+<!-- 语音按钮（麦克风） -->
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+  <!-- 麦克风主体 -->
+  <rect x="18" y="8" width="8" height="16" rx="4" stroke="#767676" stroke-width="2" fill="none"/>
+  <!-- 麦克风弧罩 -->
+  <path d="M13 20 c0 8 5.5 14 9 14 s9 -6 9 -14" stroke="#767676" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <!-- 底部横线 -->
+  <line x1="14" y1="36" x2="30" y2="36" stroke="#767676" stroke-width="2" stroke-linecap="round"/>
+</svg>

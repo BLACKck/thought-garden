@@ -1,0 +1,8 @@
+<!-- 对话 Tab 图标 (未选中) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <!-- 气泡对话框 -->
+  <path d="M8 10 C8 7.79 9.79 6 12 6 h16 c2.21 0 4 1.79 4 4 v12 c0 2.21 -1.79 4 -4 4 h-8 l-8 6 v-6 h-8 c-2.21 0 -4 -1.79 -4 -4 v-12 z" stroke="#999999" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <!-- 对话线 -->
+  <line x1="14" y1="15" x2="26" y2="15" stroke="#999999" stroke-width="2" stroke-linecap="round"/>
+  <line x1="14" y1="21" x2="22" y2="21" stroke="#999999" stroke-width="2" stroke-linecap="round"/>
+</svg>
