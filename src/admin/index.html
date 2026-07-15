@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>思想者花园 · 管理后台</title>
+  <style>
+    :root {
+      --bg: #F7F3EE;
+      --surface: #FFFFFF;
+      --text: #2C2C2C;
+      --text-secondary: #767676;
+      --accent: #4A7C59;
+      --accent-light: #E8F0E4;
+      --border: #E8E2D8;
+      --danger: #DC2626;
+      --warning: #D97706;
+      --radius: 12px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* 顶部导航 */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar-brand {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-brand span { font-size: 24px; }
+
+    /* 用户区 */
+    .navbar-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logout-btn {
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 150ms;
+    }
+
+    .logout-btn:hover { color: var(--danger); border-color: var(--danger); }
+
+    /* 标签导航 */
+    .tab-nav {
+      display: flex;
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .tab-btn {
+      padding: 8px 20px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 200ms;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    /* 主内容区 */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* 卡片 */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 哲学家列表 */
+    .philosopher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 16px;
+    }
+
+    .philosopher-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      background: var(--surface);
+      transition: box-shadow 200ms;
+    }
+
+    .philosopher-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .philosopher-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-light);
+    }
+
+    .pc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .pc-name {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .pc-tradition {
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--bg);
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+
+    .pc-branch {
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .pc-model {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pc-model select {
+      flex: 1;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      background: var(--surface);
+    }
+
+    .pc-prompt-toggle {
+      font-size: 13px;
+      color: var(--accent);
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 4px 0;
+    }
+
+    .pc-prompt-toggle:hover { text-decoration: underline; }
+
+    .pc-prompt-area {
+      display: none;
+      margin-top: 12px;
+    }
+
+    .pc-prompt-area.visible { display: block; }
+
+    .pc-prompt-area textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    .pc-prompt-area textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    .pc-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* 按钮 */
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 150ms;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover { background: #3A6347; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-outline:hover { background: var(--accent-light); }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    .btn-danger:hover { background: #FEE2E2; }
+
+    .btn-sm {
+      padding: 4px 12px;
+      font-size: 12px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* 提供商表格 */
+    .provider-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .provider-table th,
+    .provider-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .provider-table th {
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .provider-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .badge-preset { background: var(--accent-light); color: var(--accent); }
+    .badge-custom { background: #FEF3C7; color: #92400E; }
+
+    /* Skills 列表 */
+    .skill-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .skill-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .skill-info { flex: 1; min-width: 0; }
+
+    .skill-name {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .skill-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 200ms;
+      margin-bottom: 20px;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .upload-zone-icon { font-size: 40px; margin-bottom: 8px; }
+    .upload-zone-text { font-size: 14px; color: var(--text-secondary); }
+
+    /* 全局配置 */
+    .config-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .config-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .config-field.full { grid-column: 1 / -1; }
+
+    .config-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .config-field input,
+    .config-field select,
+    .config-field textarea {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .config-field input:focus,
+    .config-field select:focus,
+    .config-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      z-index: 999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 300ms;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-success { background: var(--accent); color: white; }
+    .toast-error { background: var(--danger); color: white; }
+
+    /* 加载态 */
+    .loading {
+      text-align: center;
+      padding: 60px;
+      color: var(--text-secondary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-secondary);
+    }
+
+    .empty-state-icon { font-size: 48px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<nav class="navbar">
+  <div class="navbar-brand">
+    <span>🏛️</span> 思想者花园 · 管理后台
+  </div>
+  <div class="navbar-user">
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="philosophers">大师模型</button>
+      <button class="tab-btn" data-tab="prompts">Prompt 管理</button>
+      <button class="tab-btn" data-tab="providers">模型提供商</button>
+      <button class="tab-btn" data-tab="skills">Skills 管理</button>
+      <button class="tab-btn" data-tab="config">全局配置</button>
+    </div>
+    <button class="logout-btn" onclick="handleLogout()">退出登录</button>
+  </div>
+</nav>
+
+<!-- 主内容 -->
+<main class="main">
+
+  <!-- Tab 1: 大师模型配置 -->
+  <div id="tab-philosophers" class="tab-panel active">
+    <div class="card">
+      <div class="card-title">🤖 大师模型配置</div>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">
+        为每位哲学家/大师配置所使用的 AI 模型。支持不同提供商（Anthropic / OpenAI / Gemini / Ollama 等）。
+      </p>
+      <div id="philosopher-list" class="philosopher-grid">
+        <div class="loading">加载中...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 2: Prompt 管理 -->
+  <div id="tab-prompts" class="tab-panel">
+    <div class="card">
+      <div class="card-title">📝 Prompt 管理</div>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">
+        自定义每位哲学家的系统提示词（System Prompt）。修改后可覆盖默认的系统提示，实现个性化行为调整。
+      </p>
+      <div id="prompt-list">
+        <div class="loading">加载中...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 3: 模型提供商 -->
+  <div id="tab-providers" class="tab-panel">
+    <div class="card">
+      <div class="card-title">🔌 模型提供商</div>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">
+        管理可用的 AI 模型提供商。预置的提供商不可删除，自定义提供商可增删。
+      </p>
+      <table class="provider-table">
+        <thead>
+          <tr>
+            <th>名称</th>
+            <th>ID</th>
+            <th>Base URL</th>
+            <th>类型</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="provider-table-body">
+          <tr><td colspan="5" class="loading">加载中...</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:16px;">
+        <button class="btn btn-outline" onclick="showAddProvider()">+ 新增提供商</button>
+      </div>
+    </div>
+
+    <!-- 新增/编辑提供商表单（隐藏） -->
+    <div class="card" id="provider-form" style="display:none;">
+      <div class="card-title">新增/编辑提供商</div>
+      <div class="config-form">
+        <div class="config-field">
+          <label class="config-label">名称</label>
+          <input id="prov-name" placeholder="例如：LocalLM">
+        </div>
+        <div class="config-field">
+          <label class="config-label">ID</label>
+          <input id="prov-id" placeholder="例如：local">
+        </div>
+        <div class="config-field full">
+          <label class="config-label">Base URL</label>
+          <input id="prov-url" placeholder="https://your-api.com/v1">
+        </div>
+        <div class="config-field">
+          <label class="config-label">API Key 环境变量</label>
+          <input id="prov-key" placeholder="例如：LOCAL_API_KEY">
+        </div>
+        <div class="config-field full">
+          <label class="config-label">模型列表（逗号分隔）</label>
+          <textarea id="prov-models" rows="2" placeholder="model1,model2,model3"></textarea>
+        </div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:8px;">
+        <button class="btn btn-primary" onclick="saveProvider()">保存</button>
+        <button class="btn btn-outline" onclick="hideProviderForm()">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 4: Skills 管理 -->
+  <div id="tab-skills" class="tab-panel">
+    <div class="card">
+      <div class="card-title">📦 Skills 管理</div>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">
+        上传和管理哲学家的 Skills 文件（.md / .txt / .yaml / .json）。上传后可关联到大师配置中。
+      </p>
+
+      <div class="upload-zone" onclick="document.getElementById('skill-file-input').click()">
+        <div class="upload-zone-icon">📤</div>
+        <div class="upload-zone-text">点击或拖拽文件到这里上传 Skill</div>
+      </div>
+      <input type="file" id="skill-file-input" style="display:none" accept=".md,.txt,.yaml,.json" onchange="handleFileUpload(event)">
+
+      <div id="skill-list-container">
+        <div class="loading">加载中...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 5: 全局配置 -->
+  <div id="tab-config" class="tab-panel">
+    <div class="card">
+      <div class="card-title">⚙️ 全局配置</div>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">
+        管理默认模型、并发数、审议模式等全局设置。
+      </p>
+      <div class="config-form">
+        <div class="config-field full">
+          <label class="config-label">默认模型</label>
+          <input id="cfg-default-model" placeholder="anthropic:claude-sonnet-4-5">
+        </div>
+        <div class="config-field">
+          <label class="config-label">并发数（同时审议的哲学家数量）</label>
+          <input id="cfg-concurrency" type="number" min="1" max="11" value="4">
+        </div>
+        <div class="config-field">
+          <label class="config-label">日志级别</label>
+          <select id="cfg-log-level">
+            <option value="info">info</option>
+            <option value="debug">debug</option>
+            <option value="warn">warn</option>
+            <option value="error">error</option>
+          </select>
+        </div>
+        <div class="config-field">
+          <label class="config-label">Dry Run 模式</label>
+          <select id="cfg-dry-run">
+            <option value="0">关闭（真实 API 调用）</option>
+            <option value="1">开启（模拟数据）</option>
+          </select>
+        </div>
+        <div class="config-field">
+          <label class="config-label">数据存储目录</label>
+          <input id="cfg-data-dir" readonly style="opacity:0.6;">
+        </div>
+      </div>
+      <div style="margin-top:20px;">
+        <button class="btn btn-primary" onclick="saveGlobalConfig()">保存配置</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script>
+// ── 工具函数 ──────────────────────────────────────────────────
+const API = '/admin/api';
+
+function toast(msg, type = 'success') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast toast-' + type + ' show';
+  setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+function api(path, method, body) {
+  const opts = { method, headers: { 'content-type': 'application/json' }, credentials: 'same-origin' };
+  if (body) opts.body = JSON.stringify(body);
+  return fetch(API + path, opts).then(r => {
+    if (r.status === 401) { window.location.href = '/admin/login'; throw new Error('unauthorized'); }
+    return r.json();
+  });
+}
+
+// ── 退出登录 ──────────────────────────────────────────────────
+async function handleLogout() {
+  try {
+    await fetch(API + '/auth/logout', { method: 'POST', credentials: 'same-origin' });
+  } catch { /* ignore */ }
+  window.location.href = '/admin/login';
+}
+
+// ── 标签切换 ──────────────────────────────────────────────────
+var _promptsLoaded = false;
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    // 懒加载：首次切换到 Prompt 管理时加载数据
+    if (btn.dataset.tab === 'prompts' && !_promptsLoaded) {
+      _promptsLoaded = true;
+      loadPrompts();
+    }
+  });
+});
+
+// ── 哲学家列表 ────────────────────────────────────────────────
+async function loadPhilosophers() {
+  const res = await api('/philosophers');
+  const list = document.getElementById('philosopher-list');
+
+  if (!res.philosophers?.length) {
+    list.innerHTML = '<div class="empty-state"><div class="empty-state-icon">😔</div>暂无数据</div>';
+    return;
+  }
+
+  list.innerHTML = res.philosophers.map(p => `
+    <div class="philosopher-card" data-id="${p.id}">
+      <div class="pc-header">
+        <span class="pc-name">${p.displayName}</span>
+        <span class="pc-tradition">${p.tradition}</span>
+      </div>
+      <div class="pc-branch">📂 ${p.primaryBranch}${p.secondaryBranch ? ' · ' + p.secondaryBranch : ''}</div>
+      <div class="pc-model">
+        <span>模型：</span>
+        <select data-id="${p.id}" onchange="quickUpdateModel(this)">
+          ${getModelOptions(p.model)}
+        </select>
+      </div>
+      ${p.hasCustomPrompt ? `
+        <div style="font-size:12px;color:var(--warning);margin-bottom:8px;">
+          ⚠️ 已自定义 Prompt
+        </div>
+      ` : ''}
+      <button class="pc-prompt-toggle" onclick="togglePrompt('${p.id}', this)">
+        ${p.hasCustomPrompt ? '编辑 Prompt' : '✏️ 自定义 Prompt'}
+      </button>
+      <div class="pc-prompt-area" id="prompt-area-${p.id}">
+        <textarea placeholder="输入自定义系统提示词...">${p.systemPrompt || ''}</textarea>
+        <div class="pc-actions">
+          <button class="btn btn-primary btn-sm" onclick="savePrompt('${p.id}')">保存</button>
+          <button class="btn btn-outline btn-sm" onclick="resetPrompt('${p.id}')">恢复默认</button>
+          <button class="btn btn-outline btn-sm" onclick="togglePrompt('${p.id}', this)">取消</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getModelOptions(selected) {
+  const providers = [
+    { prefix: 'anthropic:', name: 'Anthropic', models: ['claude-sonnet-4-5','claude-opus-4-0','claude-haiku-4-5-20251001','claude-sonnet-4-20250514'] },
+    { prefix: 'openai:', name: 'OpenAI', models: ['gpt-4o','gpt-4o-mini','gpt-4-turbo','o1','o1-mini'] },
+    { prefix: 'gemini:', name: 'Google Gemini', models: ['gemini-2.5-pro','gemini-2.0-flash','gemini-2.0-flash-lite'] },
+    { prefix: 'ollama:', name: 'Ollama (本地)', models: ['llama3.1','llama3.2','mistral-nemo','qwen2.5'] },
+    { prefix: 'openrouter:', name: 'OpenRouter', models: ['anthropic/claude-sonnet-4-5','anthropic/claude-opus-4-0','openai/gpt-4o','google/gemini-2.5-pro'] },
+  ];
+
+  let html = '';
+  providers.forEach(p => {
+    html += `<optgroup label="${p.name}">`;
+    p.models.forEach(m => {
+      const val = p.prefix + m;
+      const sel = selected === val ? 'selected' : '';
+      html += `<option value="${val}" ${sel}>${m}</option>`;
+    });
+    html += '</optgroup>';
+  });
+  return html;
+}
+
+function quickUpdateModel(select) {
+  const id = select.dataset.id;
+  const model = select.value;
+  api(`/philosophers/${id}/model`, 'POST', { model }).then(() => {
+    toast(`${id} → ${model}`);
+  });
+}
+
+function togglePrompt(id, btn) {
+  const area = document.getElementById('prompt-area-' + id);
+  area.classList.toggle('visible');
+}
+
+async function savePrompt(id) {
+  const area = document.getElementById('prompt-area-' + id);
+  const textarea = area.querySelector('textarea');
+  const content = textarea.value.trim();
+  if (!content) { toast('Prompt 不能为空', 'error'); return; }
+
+  await api(`/philosophers/${id}`, 'PUT', { systemPrompt: content });
+  toast('Prompt 已保存');
+  // 刷新列表
+  loadPhilosophers();
+}
+
+async function resetPrompt(id) {
+  const area = document.getElementById('prompt-area-' + id);
+  area.querySelector('textarea').value = '';
+  // 删除 override 文件
+  await api(`/philosophers/${id}`, 'PUT', { systemPrompt: null });
+  toast('已恢复默认 Prompt');
+  loadPhilosophers();
+}
+
+// ── Prompt 管理页（详细视图） ──────────────────────────────
+async function loadPrompts() {
+  const res = await api('/philosophers');
+  const container = document.getElementById('prompt-list');
+
+  container.innerHTML = res.philosophers.map(p => `
+    <div class="philosopher-card" style="margin-bottom:16px;">
+      <div class="pc-header">
+        <span class="pc-name">${p.displayName} <span style="font-weight:400;font-size:13px;color:var(--text-secondary);">(${p.id})</span></span>
+        <span class="pc-branch">${p.primaryBranch}</span>
+      </div>
+      <div class="pc-prompt-area visible">
+        <textarea style="min-height:200px;" id="prompt-editor-${p.id}"
+          placeholder="自定义系统提示词...">${p.systemPrompt || '（未自定义，将使用默认 Prompt）'}</textarea>
+        <div class="pc-actions">
+          <button class="btn btn-primary btn-sm" onclick="savePrompt('${p.id}')">保存</button>
+          <button class="btn btn-outline btn-sm" onclick="resetPrompt('${p.id}')">恢复默认</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── 提供商管理 ────────────────────────────────────────────────
+let editingProviderId = null;
+
+async function loadProviders() {
+  const res = await api('/providers');
+  const tbody = document.getElementById('provider-table-body');
+
+  tbody.innerHTML = res.providers.map(p => `
+    <tr>
+      <td>${p.name}</td>
+      <td><code>${p.id}</code></td>
+      <td><code style="font-size:12px;">${p.baseUrl || '—'}</code></td>
+      <td><span class="provider-badge ${p.custom ? 'badge-custom' : 'badge-preset'}">${p.custom ? '自定义' : '预置'}</span></td>
+      <td>
+        ${p.custom ? `<button class="btn btn-danger btn-sm" onclick="deleteProvider('${p.id}')">删除</button>` : '<span style="color:var(--text-secondary);font-size:12px;">不可删除</span>'}
+      </td>
+    </tr>
+  `).join('');
+}
+
+function showAddProvider() {
+  editingProviderId = null;
+  document.getElementById('prov-name').value = '';
+  document.getElementById('prov-id').value = '';
+  document.getElementById('prov-url').value = '';
+  document.getElementById('prov-key').value = '';
+  document.getElementById('prov-models').value = '';
+  document.getElementById('provider-form').style.display = 'block';
+}
+
+function hideProviderForm() {
+  document.getElementById('provider-form').style.display = 'none';
+}
+
+async function saveProvider() {
+  const body = {
+    name: document.getElementById('prov-name').value,
+    id: document.getElementById('prov-id').value,
+    baseUrl: document.getElementById('prov-url').value,
+    keyEnv: document.getElementById('prov-key').value,
+    models: document.getElementById('prov-models').value.split(',').map(s => s.trim()).filter(Boolean),
+  };
+  if (editingProviderId) body.id = editingProviderId;
+
+  await api('/providers', 'POST', body);
+  hideProviderForm();
+  toast('提供商已保存');
+  loadProviders();
+}
+
+async function deleteProvider(id) {
+  if (!confirm('确定删除此提供商？')) return;
+  await api('/providers/' + id, 'DELETE');
+  toast('已删除');
+  loadProviders();
+}
+
+// ── Skills 管理 ───────────────────────────────────────────────
+async function loadSkills() {
+  const res = await api('/skills');
+  const container = document.getElementById('skill-list-container');
+
+  if (!res.skills?.length) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📦</div>暂无 Skills 文件</div>';
+    return;
+  }
+
+  container.innerHTML = '<div class="skill-list">' + res.skills.map(s => `
+    <div class="skill-item">
+      <div class="skill-info">
+        <div class="skill-name">${s.name}</div>
+        <div class="skill-meta">${s.type} · ${formatSize(s.size)} · ${new Date(s.modifiedAt).toLocaleDateString()}</div>
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="deleteSkill('${s.id}')">删除</button>
+    </div>
+  `).join('') + '</div>';
+}
+
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+function handleFileUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    const content = e.target.result;
+    const name = file.name.replace(/\.[^.]+$/, '');
+    const type = file.name.split('.').pop();
+
+    await api('/skills/upload', 'POST', { name, content, type });
+    toast('Skill 上传成功: ' + file.name);
+    loadSkills();
+  };
+  reader.readAsText(file);
+}
+
+async function deleteSkill(id) {
+  if (!confirm('确定删除此 Skill？')) return;
+  await api('/skills/' + id, 'DELETE');
+  toast('已删除');
+  loadSkills();
+}
+
+// ── 全局配置 ──────────────────────────────────────────────────
+async function loadConfig() {
+  const res = await api('/config');
+  document.getElementById('cfg-default-model').value = res.defaultModel || '';
+  document.getElementById('cfg-concurrency').value = res.councilConcurrency || 4;
+  document.getElementById('cfg-log-level').value = res.logLevel || 'info';
+  document.getElementById('cfg-dry-run').value = res.dryRun ? '1' : '0';
+  document.getElementById('cfg-data-dir').value = res.dataDir || '';
+}
+
+async function saveGlobalConfig() {
+  const body = {
+    defaultModel: document.getElementById('cfg-default-model').value,
+    councilConcurrency: parseInt(document.getElementById('cfg-concurrency').value),
+    logLevel: document.getElementById('cfg-log-level').value,
+    dryRun: parseInt(document.getElementById('cfg-dry-run').value),
+  };
+  await api('/config', 'PUT', body);
+  toast('全局配置已保存');
+}
+
+// ── 初始化 ────────────────────────────────────────────────────
+Promise.all([
+  loadPhilosophers(),
+  loadProviders(),
+  loadSkills(),
+  loadConfig(),
+]).catch(err => {
+  console.error('初始化失败:', err);
+  document.querySelectorAll('.loading, .philosopher-grid, #provider-table-body, #skill-list-container').forEach(el => {
+    el.innerHTML = '<div class="empty-state">加载失败，请确保后端服务正在运行</div>';
+  });
+});
+</script>
+
+</body>
+</html>

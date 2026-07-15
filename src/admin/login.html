@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>思想者花园 · 管理后台登录</title>
+  <style>
+    :root {
+      --bg: #F7F3EE;
+      --surface: #FFFFFF;
+      --text: #2C2C2C;
+      --text-secondary: #767676;
+      --accent: #4A7C59;
+      --accent-light: #E8F0E4;
+      --border: #E8E2D8;
+      --danger: #DC2626;
+      --radius: 12px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 48px 40px;
+      width: 380px;
+      max-width: 90vw;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .login-brand-icon {
+      font-size: 48px;
+      margin-bottom: 8px;
+    }
+
+    .login-brand h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .login-brand p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      transition: all 150ms;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 150ms;
+      margin-top: 8px;
+    }
+
+    .login-btn:hover { background: #3A6347; }
+    .login-btn:active { transform: scale(0.98); }
+    .login-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .error-msg {
+      background: #FEE2E2;
+      color: var(--danger);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .error-msg.show { display: block; }
+
+    .hint {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-brand-icon">🏛️</div>
+      <h1>思想者花园</h1>
+      <p>管理后台</p>
+    </div>
+
+    <div id="error-msg" class="error-msg"></div>
+
+    <form id="login-form" onsubmit="return handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label">用户名</label>
+        <input class="form-input" id="username" type="text" placeholder="请输入用户名" autocomplete="username" required autofocus>
+      </div>
+      <div class="form-group">
+        <label class="form-label">密码</label>
+        <input class="form-input" id="password" type="password" placeholder="请输入密码" autocomplete="current-password" required>
+      </div>
+      <button class="login-btn" type="submit" id="submit-btn">登 录</button>
+    </form>
+
+    <div class="hint">
+      默认凭据：admin / admin12<br>
+      可通过环境变量 ADMIN_USER / ADMIN_PASS 修改
+    </div>
+  </div>
+
+  <script>
+    async function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const errEl = document.getElementById('error-msg');
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value;
+
+      btn.disabled = true;
+      btn.textContent = '登录中...';
+      errEl.classList.remove('show');
+
+      try {
+        const res = await fetch('/admin/api/auth/login', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ username: user, password: pass }),
+          credentials: 'same-origin',
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          window.location.href = '/admin';
+        } else {
+          errEl.textContent = data.error || '登录失败，请检查用户名和密码';
+          errEl.classList.add('show');
+        }
+      } catch (err) {
+        errEl.textContent = '网络错误，请检查后端服务是否运行';
+        errEl.classList.add('show');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '登 录';
+      }
+      return false;
+    }
+
+    // 如果已登录，直接跳转到管理后台
+    fetch('/admin/api/philosophers', { credentials: 'same-origin' })
+      .then(r => { if (r.ok) window.location.href = '/admin'; return r.json(); })
+      .catch(() => {});
+  </script>
+</body>
+</html>

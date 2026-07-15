@@ -7,6 +7,9 @@ import { config } from '../config.js';
 import { PHILOSOPHERS } from '../council/registry.js';
 import { logger } from '../logger.js';
 import { runAsk } from '../pipeline/ask.js';
+import { handleApiV1 } from '../api/v1.js';
+import { handleAdminApi } from '../admin/api.js';
+import { handleLogin, handleLogout, requireAuth } from '../admin/auth.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -132,6 +135,43 @@ export async function serveUi(port: number): Promise<import('node:http').Server>
   const server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url ?? '/', `http://localhost:${port}`);
+
+      // ── Admin Auth ──
+      if (url.pathname === '/admin/login') {
+        const html = await readFile(path.join(HERE, '..', 'admin', 'login.html'), 'utf-8');
+        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+        res.end(html);
+        return;
+      }
+      if (url.pathname === '/admin/api/auth/login') {
+        await handleLogin(req, res);
+        return;
+      }
+      if (url.pathname === '/admin/api/auth/logout') {
+        handleLogout(req, res);
+        return;
+      }
+
+      // ── Admin Panel ──
+      if (url.pathname === '/admin') {
+        if (!requireAuth(req, res, true)) return;
+        const html = await readFile(path.join(HERE, '..', 'admin', 'index.html'), 'utf-8');
+        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+        res.end(html);
+        return;
+      }
+      if (url.pathname.startsWith('/admin/api/')) {
+        await handleAdminApi(req, res);
+        return;
+      }
+
+      // ── API v1 (miniprogram REST layer) ──
+      if (url.pathname === '/api/v1/deliberate') {
+        await handleApiV1(req, res);
+        return;
+      }
+
+      // ── Legacy endpoints ──
       if (url.pathname === '/') {
         const html = await readFile(path.join(HERE, 'index.html'), 'utf-8');
         res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
@@ -174,10 +214,12 @@ export async function serveUi(port: number): Promise<import('node:http').Server>
   await new Promise<void>((resolve) => server.listen(port, host, resolve));
   logger.info({ port, host }, 'council chamber ui listening');
   const shown = host === '127.0.0.1' ? 'localhost' : host;
-  console.log(`\n  🏛️  Council chamber: http://${shown}:${port}\n`);
+  console.log(`\n  🏛️  Council chamber: http://${shown}:${port}`);
+  console.log(`  📱 Miniprogram API: POST http://${shown}:${port}/api/v1/deliberate`);
+  console.log(`  ⚙️  Admin panel:      http://${shown}:${port}/admin`);
   if (host !== '127.0.0.1') {
     console.log(
-      '  ⚠️  Exposed on a non-loopback interface with no auth - anyone who can reach it spends your API budget.\n',
+      '  ⚠️  Exposed on a non-loopback interface - miniprogram API has no auth.\n',
     );
   }
   return server;
