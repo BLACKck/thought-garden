@@ -4,6 +4,7 @@
     "pages/square/square",
     "pages/input/input",
     "pages/chat/chat",
+    "pages/chat-detail/chat-detail",
     "pages/journey/journey",
     "pages/growth/growth",
     "pages/mine/mine"

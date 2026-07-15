@@ -1,52 +1,78 @@
 <!--pages/journey/journey.wxml-->
-<view class="page-journey">
-  <view class="journey-content">
-    <text class="journey-title">疗愈旅程</text>
+<view class="page-detail">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="detail-loading">
+    <text class="loading-text">加载中...</text>
+  </view>
 
+  <!-- 错误状态 -->
+  <view wx:elif="{{error}}" class="detail-error">
+    <text class="error-icon">😔</text>
+    <text class="error-text">{{error}}</text>
+    <view class="error-btn" bindtap="_loadData">重试</view>
+  </view>
+
+  <!-- 正常内容 -->
+  <view wx:else class="page-journey">
     <!-- 进行中的旅程 -->
     <text class="journey-section-title">进行中的旅程</text>
-    <view class="journey-card">
-      <view class="jc-header">
-        <view class="jc-icon">🌀</view>
-        <view class="jc-info">
-          <text class="jc-name">走出焦虑</text>
-          <text class="jc-desc">卡尼曼 · 奥勒留 · 荣格 · 斯金纳</text>
+
+    <view wx:if="{{activeJourneys.length > 0}}">
+      <view
+        wx:for="{{activeJourneys}}"
+        wx:key="index"
+        class="journey-card"
+      >
+        <view class="jc-header">
+          <view class="jc-icon">{{item.icon}}</view>
+          <view class="jc-info">
+            <text class="jc-name">{{item.title}}</text>
+            <text class="jc-desc">{{item.masters.join(' · ')}}</text>
+          </view>
         </view>
+        <view class="jc-tags">
+          <view
+            wx:for="{{item.tags}}"
+            wx:key="name"
+            wx:for-item="tag"
+            class="jt {{tag.cls}}"
+          >{{tag.name}}</view>
+        </view>
+        <view class="jc-progress-bar">
+          <view class="jc-progress-fill" style="width: {{item.progress}}%;"></view>
+        </view>
+        <text class="jc-progress-text">{{item.completedSteps}} / {{item.totalSteps}} 次完成</text>
       </view>
-      <view class="jc-tags">
-        <view class="jt jt-cognitive">认知</view>
-        <view class="jt jt-stoic">斯多葛</view>
-        <view class="jt jt-depth">深度心理</view>
-        <view class="jt jt-behavior">行为</view>
-      </view>
-      <view class="jc-progress-bar">
-        <view class="jc-progress-fill" style="width: 57%;"></view>
-      </view>
-      <text class="jc-progress-text">4 / 7 次完成</text>
+    </view>
+
+    <view wx:else class="empty-journey">
+      <text class="empty-icon">🌱</text>
+      <text class="empty-text">还没有进行中的旅程</text>
+      <text class="empty-hint">去「倾诉」页面和大师们聊聊天吧</text>
+      <view class="empty-btn" bindtap="onGoToInput">去倾诉</view>
     </view>
 
     <!-- 推荐旅程 -->
     <text class="journey-section-title">推荐旅程</text>
     <view class="rec-grid">
-      <view class="rec-card">
-        <view class="rec-icon">📊</view>
-        <text class="rec-name">重建自信</text>
-        <text class="rec-desc">2-3 周</text>
-      </view>
-      <view class="rec-card">
-        <view class="rec-icon">💕</view>
-        <text class="rec-name">学会爱自己</text>
-        <text class="rec-desc">3-4 周</text>
-      </view>
-      <view class="rec-card">
-        <view class="rec-icon">🏫</view>
-        <text class="rec-name">职场压力管理</text>
-        <text class="rec-desc">2-3 周</text>
-      </view>
-      <view class="rec-card">
-        <view class="rec-icon">💔</view>
-        <text class="rec-name">处理失恋</text>
-        <text class="rec-desc">2-4 周</text>
+      <view
+        wx:for="{{recommendedJourneys}}"
+        wx:key="name"
+        class="rec-card"
+        bindtap="onJourneyTap"
+        data-name="{{item.name}}"
+      >
+        <view class="rec-icon">{{item.icon}}</view>
+        <text class="rec-name">{{item.name}}</text>
+        <text class="rec-desc">{{item.weeks}}</text>
+        <view class="rec-tags">
+          <text
+            wx:for="{{item.tags}}"
+            wx:key="*"
+            wx:for-item="t"
+            class="rt {{t === '焦虑' || t === '职场' ? 'rt-anxiety' : t === '关系' || t === '情绪' ? 'rt-emotion' : t === '自信' || t === '成长' ? 'rt-growth' : 'rt-general'}}"
+          >{{t}}</text>
+        </view>
       </view>
     </view>
   </view>

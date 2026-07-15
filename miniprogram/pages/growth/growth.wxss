@@ -1,29 +1,66 @@
 /* pages/growth/growth.wxss */
+
+/* ── 页面骨架 ─────────────────────────────────────────────── */
 .page-growth {
   min-height: 100vh;
   background: #F7F3EE;
+  padding: 0 32rpx 48rpx;
 }
 
-.growth-content {
-  padding: 0 32rpx;
+/* ── 统计摘要行 ───────────────────────────────────────────── */
+.stats-row {
+  display: flex;
+  justify-content: space-around;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  border: 1rpx solid #E8E2D8;
+  padding: 32rpx 16rpx;
+  margin-bottom: 32rpx;
 }
 
-.growth-title {
-  font-size: 44rpx;
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 40rpx;
   font-weight: 700;
-  color: #2C2C2C;
+  color: #4A7C59;
   display: block;
-  padding: 32rpx 0;
+  margin-bottom: 8rpx;
 }
 
-.growth-section-title {
-  font-size: 28rpx;
+.stat-label {
+  font-size: 22rpx;
   color: #999999;
   display: block;
-  padding: 24rpx 0 16rpx;
 }
 
-/* 情绪趋势图 */
+/* ── 推荐大师横幅 ─────────────────────────────────────────── */
+.top-master-banner {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: linear-gradient(135deg, #E8F0E4 0%, #FFFFFF 100%);
+  border-radius: 16rpx;
+  border: 1rpx solid #D0CABB;
+  padding: 24rpx 32rpx;
+  margin-bottom: 32rpx;
+}
+
+.tm-emoji {
+  font-size: 40rpx;
+}
+
+.tm-text {
+  font-size: 26rpx;
+  color: #4A7C59;
+  font-weight: 600;
+}
+
+/* ── 情绪趋势图 ───────────────────────────────────────────── */
 .chart-area {
   background: #FFFFFF;
   border-radius: 24rpx;
@@ -49,11 +86,15 @@
 
 .chart-bar {
   flex: 1;
-  margin: 0 4rpx;
-  background: #E8F0E4;
+  margin: 0 2rpx;
   border-radius: 8rpx 8rpx 0 0;
   min-height: 20rpx;
+  transition: background 0.3s;
 }
+
+.bar-low  { background: #E8E2D8; }  /* 1-2 星 */
+.bar-mid  { background: #C5D5BC; }  /* 3 星 */
+.bar-high { background: #4A7C59; }  /* 4-5 星 */
 
 .chart-labels {
   display: flex;
@@ -65,7 +106,7 @@
   color: #999999;
 }
 
-/* 里程碑卡片 */
+/* ── 里程碑卡片 ───────────────────────────────────────────── */
 .milestone-list {
   display: flex;
   flex-direction: column;
@@ -110,6 +151,11 @@
   display: block;
 }
 
+.mc-check {
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
 .mc-progress {
   width: 120rpx;
   height: 8rpx;
@@ -123,4 +169,45 @@
   height: 100%;
   background: #4A7C59;
   border-radius: 4rpx;
+}
+
+.growth-section-title {
+  font-size: 28rpx;
+  color: #999999;
+  display: block;
+  padding: 24rpx 0 16rpx;
+}
+
+/* ── 加载/错误状态 ────────────────────────────────────────── */
+.detail-loading,
+.detail-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 24rpx;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.error-icon {
+  font-size: 80rpx;
+}
+
+.error-text {
+  font-size: 28rpx;
+  color: #767676;
+}
+
+.error-btn {
+  margin-top: 16rpx;
+  padding: 16rpx 48rpx;
+  background: #4A7C59;
+  color: #FFFFFF;
+  border-radius: 24rpx;
+  font-size: 28rpx;
 }

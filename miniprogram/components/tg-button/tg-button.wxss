@@ -57,6 +57,20 @@
   background-color: #E8F0E4;
 }
 
+/* --- 幽灵按钮（透明背景+边框） --- */
+.tg-button--ghost {
+  height: 88rpx;
+  font-size: 32rpx;
+  color: #4A7C59;
+  background-color: transparent;
+  border: 2rpx solid #4A7C59;
+}
+
+.tg-button--ghost:active:not(.tg-button--disabled) {
+  background-color: #E8F0E4;
+  transform: scale(0.98);
+}
+
 /* --- 尺寸 --- */
 .tg-button--small {
   height: 64rpx;

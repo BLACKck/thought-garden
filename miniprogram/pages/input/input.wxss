@@ -1,4 +1,6 @@
 /* pages/input/input.wxss */
+
+/* ===== 基础布局 ===== */
 .page-input {
   min-height: 100vh;
   background: #F7F3EE;
@@ -12,7 +14,7 @@
   flex-direction: column;
 }
 
-/* 头部 */
+/* ===== 头部 ===== */
 .input-header {
   display: flex;
   align-items: center;
@@ -53,7 +55,310 @@
   display: block;
 }
 
-/* 中间安全区 */
+/* ===== 加载中 ===== */
+.input-loading {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 48rpx;
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid #E8E2D8;
+  border-top-color: #4A7C59;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 32rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2C2C2C;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.loading-hint {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+}
+
+/* ===== 结果展示 ===== */
+.input-result {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 24rpx 24rpx;
+}
+
+.result-tabs {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+  border: 1rpx solid #E8E2D8;
+}
+
+.result-tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 24rpx;
+  color: #767676;
+  border-radius: 12rpx;
+  transition: all 200ms;
+}
+
+.result-tab--active {
+  background: #4A7C59;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* 评分头部 */
+.result-section {
+  margin-bottom: 24rpx;
+}
+
+.result-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  padding: 32rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  border: 1rpx solid #E8E2D8;
+  margin-bottom: 24rpx;
+}
+
+.score-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #4A7C59;
+}
+
+.score-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2C2C2C;
+}
+
+/* 回答卡片 */
+.result-answer {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  border: 1rpx solid #E8E2D8;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.answer-label {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.answer-text {
+  font-size: 28rpx;
+  color: #2C2C2C;
+  line-height: 1.8;
+  display: block;
+}
+
+/* 异议 */
+.result-dissent {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 24rpx;
+  background: #FFF3DB;
+  border-radius: 16rpx;
+  margin-bottom: 24rpx;
+  border: 1rpx solid #FDE68A;
+}
+
+.dissent-icon {
+  font-size: 20rpx;
+  color: #D97706;
+}
+
+.dissent-text {
+  flex: 1;
+  font-size: 24rpx;
+  color: #92400E;
+}
+
+.dissent-detail {
+  padding: 24rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  margin-bottom: 24rpx;
+  border: 1rpx solid #E8E2D8;
+}
+
+.dissent-quote {
+  font-size: 26rpx;
+  color: #2C2C2C;
+  font-style: italic;
+  display: block;
+  margin-bottom: 12rpx;
+  line-height: 1.6;
+}
+
+.dissent-score {
+  font-size: 22rpx;
+  color: #999999;
+  display: block;
+}
+
+/* 匹配大师卡片 */
+.section-hint {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  padding: 0 8rpx 16rpx;
+}
+
+.master-match-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 24rpx;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid #E8E2D8;
+}
+
+.mmc-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mmc-emoji {
+  font-size: 36rpx;
+}
+
+.mmc-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mmc-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2C2C2C;
+  display: block;
+}
+
+.mmc-sub {
+  font-size: 22rpx;
+  color: #767676;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.mmc-score {
+  font-size: 22rpx;
+  color: #4A7C59;
+  font-weight: 500;
+  display: block;
+  margin-top: 4rpx;
+}
+
+/* 议会评议卡片 */
+.opinion-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid #E8E2D8;
+}
+
+.opinion-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.opinion-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2C2C2C;
+}
+
+.opinion-branch {
+  font-size: 22rpx;
+  color: #999999;
+  padding: 4rpx 12rpx;
+  background: #F5F2ED;
+  border-radius: 8rpx;
+}
+
+.opinion-score {
+  margin-left: auto;
+  font-size: 24rpx;
+  color: #4A7C59;
+  font-weight: 600;
+}
+
+.opinion-oneLiner {
+  font-size: 26rpx;
+  color: #2C2C2C;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 16rpx;
+  line-height: 1.5;
+}
+
+.opinion-reasoning {
+  font-size: 26rpx;
+  color: #767676;
+  line-height: 1.7;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.opinion-concerns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  align-items: center;
+}
+
+.concern-label {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.concern-tag {
+  font-size: 20rpx;
+  color: #4A7C59;
+  background: #E8F0E4;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+/* ===== 中间安全区 ===== */
 .input-center {
   flex: 1;
   display: flex;
@@ -84,7 +389,7 @@
   max-width: 520rpx;
 }
 
-/* 底部输入栏 */
+/* ===== 底部输入栏 ===== */
 .input-bar {
   display: flex;
   align-items: flex-end;

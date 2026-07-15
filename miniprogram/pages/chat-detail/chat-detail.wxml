@@ -1,0 +1,72 @@
+<!--pages/chat-detail/chat-detail.wxml-->
+<view class="page-detail">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="detail-loading">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 错误状态 -->
+  <view wx:elif="{{error}}" class="detail-error">
+    <text class="error-icon">😔</text>
+    <text class="error-text">对话不存在或已被删除</text>
+    <view class="error-btn" bindtap="onGoBack">返回</view>
+  </view>
+
+  <!-- 正常内容 -->
+  <view wx:else class="detail-content">
+    <!-- 用户问题 -->
+    <view class="detail-question">
+      <text class="question-label">你的问题</text>
+      <text class="question-text">{{conversation.question}}</text>
+    </view>
+
+    <!-- 评分 -->
+    <view class="detail-score">
+      <text class="score-stars">{{conversation.stars}} ★</text>
+      <text class="score-rec">{{conversation.recommendation}}</text>
+    </view>
+
+    <!-- 大师回答 -->
+    <view class="detail-answer">
+      <text class="answer-label">大师的回答</text>
+      <text class="answer-text">{{conversation.answer}}</text>
+    </view>
+
+    <!-- 匹配大师 -->
+    <view wx:if="{{conversation.masterMatches && conversation.masterMatches.length > 0}}" class="detail-masters">
+      <text class="masters-label">匹配的大师</text>
+      <view
+        wx:for="{{conversation.masterMatches}}"
+        wx:key="masterId"
+        class="detail-master-card"
+      >
+        <view class="dm-avatar" style="background: {{item.masterColorLight}}">
+          <text class="dm-emoji">{{item.masterEmoji}}</text>
+        </view>
+        <view class="dm-info">
+          <text class="dm-name">{{item.chineseName}}</text>
+          <text class="dm-sub">{{item.displayName}}</text>
+          <text class="dm-score">{{item.stars}} 星 · {{item.verdictScore.toFixed(2)}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 议会评议 -->
+    <view class="detail-opinions">
+      <text class="opinions-label">议会评议</text>
+      <view
+        wx:for="{{conversation.opinions}}"
+        wx:key="philosopher"
+        class="detail-opinion-card"
+      >
+        <view class="opinion-card-header">
+          <text class="opinion-card-name">{{item.chineseName}}</text>
+          <text class="opinion-card-branch">{{item.branchCN}}</text>
+          <text class="opinion-card-score">{{item.stars}} ★</text>
+        </view>
+        <text class="opinion-card-oneLiner">「{{item.oneLiner}}」</text>
+        <text class="opinion-card-reasoning">{{item.reasoning}}</text>
+      </view>
+    </view>
+  </view>
+</view>

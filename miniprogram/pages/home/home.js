@@ -1,6 +1,6 @@
 Page({
   onStartChat() {
-    wx.navigateTo({ url: '/pages/input/input' })
+    wx.switchTab({ url: '/pages/input/input' })
   },
 
   onGoSquare() {

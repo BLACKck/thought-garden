@@ -1,7 +1,3 @@
 {
-  "navigationBarTitleText": "成长追踪",
-  "usingComponents": {
-    "tg-card": "/components/tg-card/tg-card",
-    "tg-badge": "/components/tg-badge/tg-badge"
-  }
+  "navigationBarTitleText": "成长追踪"
 }

@@ -6,19 +6,19 @@
 
     <!-- 场景标签 -->
     <view class="square-tags">
-      <view class="tag tag-active">全部</view>
-      <view class="tag">😰 焦虑</view>
-      <view class="tag">💔 失恋</view>
-      <view class="tag">🤔 迷茫</view>
-      <view class="tag">🏢 职场</view>
-      <view class="tag">🌱 自我</view>
+      <view class="tag {{activeTag === '全部' ? 'tag-active' : ''}}" bindtap="onTagTap" data-tag="全部">全部</view>
+      <view class="tag {{activeTag === '焦虑' ? 'tag-active' : ''}}" bindtap="onTagTap" data-tag="焦虑">😰 焦虑</view>
+      <view class="tag {{activeTag === '失恋' ? 'tag-active' : ''}}" bindtap="onTagTap" data-tag="失恋">💔 失恋</view>
+      <view class="tag {{activeTag === '迷茫' ? 'tag-active' : ''}}" bindtap="onTagTap" data-tag="迷茫">🤔 迷茫</view>
+      <view class="tag {{activeTag === '职场' ? 'tag-active' : ''}}" bindtap="onTagTap" data-tag="职场">🏢 职场</view>
+      <view class="tag {{activeTag === '自我' ? 'tag-active' : ''}}" bindtap="onTagTap" data-tag="自我">🌱 自我</view>
     </view>
 
     <!-- 大师列表 -->
     <view class="square-masters">
       <view
         class="master-card"
-        wx:for="{{masterList}}"
+        wx:for="{{filteredList}}"
         wx:key="id"
       >
         <view class="mc-avatar" style="background: {{item.colorLight}}">
@@ -35,7 +35,7 @@
         </view>
         <view class="mc-actions">
           <view class="mc-btn mc-btn-primary" bindtap="onDirectChat" data-id="{{item.id}}">直接对话</view>
-          <view class="mc-btn mc-btn-secondary">了解更多</view>
+          <view class="mc-btn mc-btn-secondary" bindtap="onMoreInfo">了解更多</view>
         </view>
       </view>
     </view>

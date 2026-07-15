@@ -5,24 +5,38 @@
     <view class="mine-profile">
       <view class="mp-avatar">👤</view>
       <text class="mp-name">小明</text>
-      <text class="mp-joined">加入 14 天</text>
+      <text class="mp-joined">加入 {{totalSessions > 0 ? totalSessions : 14}} 天</text>
     </view>
 
     <!-- 统计 -->
     <view class="mine-stats">
       <view class="ms-item">
-        <text class="ms-value">23</text>
+        <text class="ms-value">{{totalSessions}}</text>
         <text class="ms-label">对话数</text>
       </view>
       <view class="ms-divider"></view>
       <view class="ms-item">
-        <text class="ms-value">7</text>
-        <text class="ms-label">旅程数</text>
+        <text class="ms-value">{{streakDays}}</text>
+        <text class="ms-label">连续打卡</text>
       </view>
       <view class="ms-divider"></view>
       <view class="ms-item">
-        <text class="ms-value">4</text>
-        <text class="ms-label">大师数</text>
+        <text class="ms-value">{{totalInsights}}</text>
+        <text class="ms-label">大师洞察</text>
+      </view>
+    </view>
+
+    <!-- 快捷入口 -->
+    <view class="mine-quick">
+      <view
+        wx:for="{{quickActions}}"
+        wx:key="id"
+        class="mq-item"
+        bindtap="onQuickAction"
+        data-url="{{item.url}}"
+      >
+        <text class="mq-emoji">{{item.emoji}}</text>
+        <text class="mq-label">{{item.label}}</text>
       </view>
     </view>
 
@@ -31,27 +45,27 @@
       <view class="mm-item">
         <text class="mm-icon">💬</text>
         <text class="mm-text">对话档案</text>
-        <text class="mm-arrow">&rsaquo;</text>
+        <text class="mm-arrow">›</text>
       </view>
       <view class="mm-item">
         <text class="mm-icon">⭐</text>
         <text class="mm-text">收藏的大师</text>
-        <text class="mm-arrow">&rsaquo;</text>
+        <text class="mm-arrow">›</text>
       </view>
       <view class="mm-item">
         <text class="mm-icon">⚙️</text>
         <text class="mm-text">设置</text>
-        <text class="mm-arrow">&rsaquo;</text>
+        <text class="mm-arrow">›</text>
       </view>
       <view class="mm-item">
         <text class="mm-icon">📖</text>
         <text class="mm-text">隐私政策</text>
-        <text class="mm-arrow">&rsaquo;</text>
+        <text class="mm-arrow">›</text>
       </view>
       <view class="mm-item">
         <text class="mm-icon">📞</text>
         <text class="mm-text">帮助中心</text>
-        <text class="mm-arrow">&rsaquo;</text>
+        <text class="mm-arrow">›</text>
       </view>
     </view>
 

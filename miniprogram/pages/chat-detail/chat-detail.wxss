@@ -1,0 +1,250 @@
+/* pages/chat-detail/chat-detail.wxss */
+
+.page-detail {
+  min-height: 100vh;
+  background: #F7F3EE;
+}
+
+/* ===== 加载/错误状态 ===== */
+.detail-loading,
+.detail-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 48rpx;
+  text-align: center;
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.error-icon {
+  font-size: 96rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.6;
+}
+
+.error-text {
+  font-size: 28rpx;
+  color: #767676;
+  margin-bottom: 32rpx;
+}
+
+.error-btn {
+  padding: 16px 48px;
+  background: #4A7C59;
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: 999rpx;
+}
+
+.error-btn:active {
+  background: #3A6347;
+}
+
+/* ===== 正常内容 ===== */
+
+.detail-content {
+  padding: 0 24rpx 40rpx;
+}
+
+/* 用户问题 */
+.detail-question {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid #E8E2D8;
+}
+
+.question-label {
+  font-size: 22rpx;
+  color: #999999;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.question-text {
+  font-size: 28rpx;
+  color: #2C2C2C;
+  font-weight: 500;
+  line-height: 1.6;
+  display: block;
+}
+
+/* 评分 */
+.detail-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  padding: 24rpx;
+  background: #E8F0E4;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.score-stars {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #4A7C59;
+}
+
+.score-rec {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #4A7C59;
+}
+
+/* 回答 */
+.detail-answer {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid #E8E2D8;
+}
+
+.answer-label {
+  font-size: 22rpx;
+  color: #999999;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.answer-text {
+  font-size: 28rpx;
+  color: #2C2C2C;
+  line-height: 1.8;
+  display: block;
+}
+
+/* 匹配大师 */
+.detail-masters {
+  margin-bottom: 20rpx;
+}
+
+.masters-label {
+  font-size: 26rpx;
+  color: #999999;
+  display: block;
+  padding: 0 8rpx 12rpx;
+}
+
+.detail-master-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 24rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  margin-bottom: 12rpx;
+  border: 1rpx solid #E8E2D8;
+}
+
+.dm-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dm-emoji {
+  font-size: 32rpx;
+}
+
+.dm-info {
+  flex: 1;
+}
+
+.dm-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2C2C2C;
+  display: block;
+}
+
+.dm-sub {
+  font-size: 22rpx;
+  color: #767676;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.dm-score {
+  font-size: 22rpx;
+  color: #4A7C59;
+  font-weight: 500;
+  display: block;
+  margin-top: 4rpx;
+}
+
+/* 议会评议 */
+.detail-opinions {
+  margin-bottom: 20rpx;
+}
+
+.opinions-label {
+  font-size: 26rpx;
+  color: #999999;
+  display: block;
+  padding: 0 8rpx 12rpx;
+}
+
+.detail-opinion-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 12rpx;
+  border: 1rpx solid #E8E2D8;
+}
+
+.opinion-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.opinion-card-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #2C2C2C;
+}
+
+.opinion-card-branch {
+  font-size: 20rpx;
+  color: #999999;
+  padding: 4rpx 10rpx;
+  background: #F5F2ED;
+  border-radius: 8rpx;
+}
+
+.opinion-card-score {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: #4A7C59;
+  font-weight: 600;
+}
+
+.opinion-card-oneLiner {
+  font-size: 24rpx;
+  color: #2C2C2C;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.opinion-card-reasoning {
+  font-size: 24rpx;
+  color: #767676;
+  line-height: 1.6;
+  display: block;
+}

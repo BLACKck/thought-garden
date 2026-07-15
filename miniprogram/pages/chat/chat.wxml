@@ -3,62 +3,67 @@
   <view class="chat-content">
     <text class="chat-title">对话</text>
 
-    <!-- 今天 -->
-    <text class="list-group-title">今天</text>
-    <view class="list-item list-item--roundtable">
-      <view class="list-item-avatars">
-        <view class="la-circle" style="background:#E3F0FD;">📊</view>
-        <view class="la-circle" style="background:#FDE8E8;margin-left:-8rpx;">🗡️</view>
-        <view class="la-circle" style="background:#FFF3DB;margin-left:-8rpx;">🧘</view>
-        <view class="la-circle" style="background:#E8F5E9;margin-left:-8rpx;">🐟</view>
-      </view>
-      <view class="list-item-main">
-        <view class="list-item-top">
-          <text class="list-item-name">圆桌对话 · 工作压力</text>
-          <text class="list-item-time">14:30</text>
-        </view>
-        <view class="list-item-preview" style="background:#E8F0E4;">
-          <text><text style="color:#2563EB;font-weight:600;">卡尼曼:</text> 你真的"什么都"做不好吗？还是只是几件重要的事...</text><br/>
-          <text><text style="color:#D97706;font-weight:600;">荣格:</text> 在新工作中，有没有哪一刻你觉得"这件事我还做得不错"？</text>
-        </view>
-      </view>
+    <!-- 空状态 -->
+    <view wx:if="{{empty && !loading}}" class="chat-empty">
+      <text class="empty-icon">💬</text>
+      <text class="empty-title">还没有对话</text>
+      <text class="empty-desc">去「倾诉」页说说你的心事，大师们会认真倾听</text>
+      <view class="empty-btn" bindtap="onGoInput">去倾诉</view>
     </view>
 
-    <!-- 昨天 -->
-    <text class="list-group-title">昨天</text>
-    <view class="list-item">
-      <view class="list-item-avatar">🧘</view>
-      <view class="list-item-main">
-        <text class="list-item-name">荣格</text>
-        <text class="list-item-preview-text">我想了解一下，在新工作中，最让你感到困扰的是什么？</text>
-      </view>
-      <text class="list-item-time">昨天</text>
+    <!-- 加载状态 -->
+    <view wx:if="{{loading}}" class="chat-loading">
+      <text class="loading-text">加载中...</text>
     </view>
 
-    <!-- 更早 -->
-    <text class="list-group-title">更早</text>
-    <view class="list-item list-item--roundtable">
-      <view class="list-item-avatars">
-        <view class="la-circle" style="background:#E3F0FD;">📊</view>
-        <view class="la-circle" style="background:#FDE8E8;margin-left:-8rpx;">🗡️</view>
-        <view class="la-circle" style="background:#E8F5E9;margin-left:-8rpx;">🐟</view>
-      </view>
-      <view class="list-item-main">
-        <view class="list-item-top">
-          <text class="list-item-name">圆桌对话 · 焦虑模式</text>
-          <text class="list-item-time">7/8</text>
+    <!-- 对话列表 -->
+    <view wx:else>
+      <!-- 今天 -->
+      <text class="list-group-title">今天</text>
+      <view
+        wx:for="{{conversations}}"
+        wx:if="{{item.createdAt > todayStart}}"
+        wx:key="id"
+        class="list-item"
+        data-conv="{{item}}"
+        bindtap="onViewDetail"
+      >
+        <view class="list-item-avatar" style="background: {{item.masterMatches.length > 0 ? item.masterMatches[0].masterColorLight : '#E8F0E4'}}">
+          <text class="avatar-emoji">{{item.masterMatches.length > 0 ? item.masterMatches[0].masterEmoji : '🏛️'}}</text>
         </view>
-        <text class="list-item-extra">卡尼曼 · 奥勒留 · 斯金纳</text>
+        <view class="list-item-main">
+          <text class="list-item-name">{{item.question}}</text>
+          <text class="list-item-preview-text">{{item.answer ? (item.answer.length > 80 ? item.answer.slice(0, 80) + '...' : item.answer) : '大师正在思考...'}}</text>
+        </view>
+        <view class="list-item-right">
+          <text class="list-item-time">{{item.createdAtStr}}</text>
+          <text class="list-item-score">{{item.stars}}★</text>
+        </view>
+        <view class="list-item-delete" catchtap="onDelete" data-id="{{item.id}}">✕</view>
       </view>
-    </view>
 
-    <view class="list-item">
-      <view class="list-item-avatar">🐟</view>
-      <view class="list-item-main">
-        <text class="list-item-name">斯金纳</text>
-        <text class="list-item-preview-text">从行为习惯的角度，我们可以先从小事开始...</text>
+      <!-- 更早 -->
+      <text class="list-group-title" wx:if="{{_hasEarlier}}">更早</text>
+      <view
+        wx:for="{{earlierConv}}"
+        wx:key="id"
+        class="list-item"
+        data-conv="{{item}}"
+        bindtap="onViewDetail"
+      >
+        <view class="list-item-avatar" style="background: {{item.masterMatches.length > 0 ? item.masterMatches[0].masterColorLight : '#E8F0E4'}}">
+          <text class="avatar-emoji">{{item.masterMatches.length > 0 ? item.masterMatches[0].masterEmoji : '🏛️'}}</text>
+        </view>
+        <view class="list-item-main">
+          <text class="list-item-name">{{item.question}}</text>
+          <text class="list-item-preview-text">{{item.answer ? (item.answer.length > 80 ? item.answer.slice(0, 80) + '...' : item.answer) : '大师正在思考...'}}</text>
+        </view>
+        <view class="list-item-right">
+          <text class="list-item-time">{{item.createdAtStr}}</text>
+          <text class="list-item-score">{{item.stars}}★</text>
+        </view>
+        <view class="list-item-delete" catchtap="onDelete" data-id="{{item.id}}">✕</view>
       </view>
-      <text class="list-item-time">7/6</text>
     </view>
   </view>
 </view>

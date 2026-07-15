@@ -13,8 +13,83 @@
       <view class="input-header-right"></view>
     </view>
 
-    <!-- 中间安全区 -->
-    <view class="input-center">
+    <!-- 加载中 -->
+    <view wx:if="{{loading}}" class="input-loading">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">大师们正在倾听并深思...</text>
+      <text class="loading-hint">这可能需要 30-60 秒，请耐心等待</text>
+    </view>
+
+    <!-- 结果展示 -->
+    <view wx:elif="{{result}}" class="input-result">
+      <!-- 标签导航 -->
+      <view class="result-tabs">
+        <view
+          wx:for="{{viewModeTabs}}"
+          wx:key="key"
+          class="result-tab {{activeTab === item.key ? 'result-tab--active' : ''}}"
+          data-tab="{{item.key}}"
+          bindtap="onTabChange"
+        >
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+
+      <!-- Tab 1: 回答 -->
+      <view wx:if="{{activeTab === 'overview'}}" class="result-section">
+        <view class="result-score">
+          <text class="score-value">{{result.stars}} ★</text>
+          <text class="score-label">{{result.recommendation}}</text>
+        </view>
+        <view class="result-answer">
+          <text class="answer-label">大师的回答</text>
+          <text class="answer-text">{{result.answer}}</text>
+        </view>
+        <view wx:if="{{result.dissent}}" class="result-dissent" bindtap="onToggleDissent">
+          <text class="dissent-icon">{{showDissent ? '▼' : '▶'}}</text>
+          <text class="dissent-text">有异议：{{result.dissent.philosopher}}（{{result.dissent.chineseName}}）持不同观点</text>
+        </view>
+        <view wx:if="{{result.dissent && showDissent}}" class="dissent-detail">
+          <text class="dissent-quote">「{{result.dissent.oneLiner}}」</text>
+          <text class="dissent-score">评分 {{result.dissent.score.toFixed(2)}} · 分歧度 {{result.dissent.disagreement.toFixed(2)}}</text>
+        </view>
+      </view>
+
+      <!-- Tab 2: 匹配大师 -->
+      <view wx:if="{{activeTab === 'masters'}}" class="result-section">
+        <text class="section-hint">根据你的问题，以下大师最适合倾听</text>
+        <view wx:for="{{result.masterMatches}}" wx:key="masterId" class="master-match-card">
+          <view class="mmc-avatar" style="background: {{item.masterColorLight}};">
+            <text class="mmc-emoji">{{item.masterEmoji}}</text>
+          </view>
+          <view class="mmc-info">
+            <text class="mmc-name">{{item.chineseName}}</text>
+            <text class="mmc-sub">{{item.chineseName}}（{{item.displayName}}）</text>
+            <text class="mmc-score">{{item.stars}} 星 · 评分 {{item.verdictScore.toFixed(2)}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Tab 3: 议会评议 -->
+      <view wx:if="{{activeTab === 'opinions'}}" class="result-section">
+        <view wx:for="{{result.opinions}}" wx:key="philosopher" class="opinion-card">
+          <view class="opinion-header">
+            <text class="opinion-name">{{item.chineseName}}</text>
+            <text class="opinion-branch">{{item.branchCN}}</text>
+            <text class="opinion-score">{{item.stars}} ★</text>
+          </view>
+          <text class="opinion-oneLiner">「{{item.oneLiner}}」</text>
+          <text class="opinion-reasoning">{{item.reasoning}}</text>
+          <view wx:if="{{item.concerns.length > 0}}" class="opinion-concerns">
+            <text class="concern-label">担忧：</text>
+            <text wx:for="{{item.concerns}}" wx:for-item="c" wx:key="*this" class="concern-tag">{{c}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 中间安全区（初始状态） -->
+    <view wx:else class="input-center">
       <view class="center-icon">🌿</view>
       <text class="center-title">这里很安全</text>
       <text class="center-desc">把你想说的话写下来，系统会邀请最合适的大师来听你说。你也可以去<span style="color:#4A7C59;">广场</span>直接选择一位大师开始对话。</text>
@@ -23,8 +98,21 @@
     <!-- 底部输入栏 -->
     <view class="input-bar">
       <view class="voice-btn">🎤</view>
-      <textarea class="input-textarea" placeholder="说说你的困扰或感受..." maxlength="-1" auto-height />
-      <view class="send-btn" style="background:#4A7C59;">➤</view>
+      <textarea
+        class="input-textarea"
+        placeholder="说说你的困扰或感受..."
+        maxlength="-1"
+        auto-height
+        value="{{question}}"
+        bindinput="onInputChange"
+      />
+      <view
+        class="send-btn"
+        style="background: {{loading ? '#999999' : '#4A7C59'}};"
+        bindtap="onSend"
+      >
+        {{loading ? '⏳' : '➤'}}
+      </view>
     </view>
   </view>
 </view>
